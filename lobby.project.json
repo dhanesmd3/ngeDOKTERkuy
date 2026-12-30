@@ -1,0 +1,32 @@
+{
+  "name": "ngeDOKTERkuy-Lobby",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "SharedClient": { "$path": "src/sharedClient" }
+    },
+    "ServerScriptService": {
+      "SharedServer": { "$path": "src/sharedServer" },
+      "Server": { "$path": "src/lobby/server" },
+      "Tests": { "$path": "tests" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/lobby/client" }
+      }
+    },
+    "Workspace": {
+      "$ignoreUnknownInstances": true,
+      "DevFloor": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Neutral": true,
+          "Position": [0, -0.5, 0],
+          "Size": [120, 1, 80]
+        }
+      }
+    }
+  }
+}

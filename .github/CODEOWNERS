@@ -1,0 +1,36 @@
+# Peta wilayah dari docs/00-Dasar/Kontrak-Inti.md bagian 12. Aturan paling bawah yang cocok yang dipakai GitHub.
+# Level, mesin, task, dan event milik pemegang levelnya, lihat docs/06-Kerja/Tugas-*.md.
+
+/src/shared/                    @dhanesmd3 @angseleong
+/docs/00-Dasar/                 @dhanesmd3 @angseleong
+/AGENTS.md                      @dhanesmd3 @angseleong
+/rokit.toml                     @dhanesmd3 @angseleong
+
+/src/lobby/                     @dhanesmd3
+/src/sharedServer/              @dhanesmd3
+/src/sharedClient/              @dhanesmd3
+/assets/ui/                     @dhanesmd3
+/lobby.project.json             @dhanesmd3
+/docs/05-Bisnis/                @dhanesmd3
+/docs/06-Kerja/Tugas-Dhanes.md  @dhanesmd3
+
+/src/hospital/                  @angseleong
+/hospital.project.json          @angseleong
+/docs/06-Kerja/Tugas-Alek.md    @angseleong
+
+# Level milik Dhanes di dalam folder Hospital
+/src/hospital/shared/Levels/L04.luau            @dhanesmd3
+/src/hospital/shared/Levels/L05.luau            @dhanesmd3
+/src/hospital/shared/Levels/L08.luau            @dhanesmd3
+/src/hospital/shared/Levels/L09.luau            @dhanesmd3
+/src/hospital/shared/Levels/L13.luau            @dhanesmd3
+/src/hospital/shared/Levels/L15.luau            @dhanesmd3
+/src/hospital/server/Machines/CastStation.luau  @dhanesmd3
+/src/hospital/server/Machines/KitRack.luau      @dhanesmd3
+/src/hospital/server/Machines/Sink.luau         @dhanesmd3
+/src/hospital/server/Machines/Defib.luau        @dhanesmd3
+/src/hospital/server/Machines/Mixer.luau        @dhanesmd3
+/src/hospital/client/Tasks/CastWrap.luau        @dhanesmd3
+/src/hospital/client/Tasks/ScrubKit.luau        @dhanesmd3
+/src/hospital/client/Tasks/Shock.luau           @dhanesmd3
+/src/hospital/client/Tasks/MixShake.luau        @dhanesmd3

@@ -1,0 +1,11 @@
+{
+  "colorGroups": [
+    { "query": "path:00-Dasar", "color": { "a": 1, "rgb": 15745583 } },
+    { "query": "path:01-Desain", "color": { "a": 1, "rgb": 4182464 } },
+    { "query": "path:02-Level", "color": { "a": 1, "rgb": 16101435 } },
+    { "query": "path:03-Teknis", "color": { "a": 1, "rgb": 4620006 } },
+    { "query": "path:04-Seni", "color": { "a": 1, "rgb": 15759540 } },
+    { "query": "path:05-Bisnis", "color": { "a": 1, "rgb": 4636270 } },
+    { "query": "path:06-Kerja", "color": { "a": 1, "rgb": 10181046 } }
+  ]
+}

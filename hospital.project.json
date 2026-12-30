@@ -1,0 +1,37 @@
+{
+  "name": "ngeDOKTERkuy-Hospital",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "SharedClient": { "$path": "src/sharedClient" },
+      "Hospital": { "$path": "src/hospital/shared" }
+    },
+    "ServerScriptService": {
+      "SharedServer": { "$path": "src/sharedServer" },
+      "Server": { "$path": "src/hospital/server" },
+      "Tests": { "$path": "tests" }
+    },
+    "ServerStorage": {
+      "Maps": { "$path": "assets/maps", "$ignoreUnknownInstances": true }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/hospital/client" }
+      }
+    },
+    "Workspace": {
+      "$properties": { "StreamingEnabled": false },
+      "$ignoreUnknownInstances": true,
+      "DevFloor": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Neutral": true,
+          "Position": [0, -0.5, 0],
+          "Size": [64, 1, 40]
+        }
+      }
+    }
+  }
+}

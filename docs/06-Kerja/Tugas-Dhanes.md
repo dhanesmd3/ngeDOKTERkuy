@@ -1,0 +1,170 @@
+# Tugas Dhanes
+
+Hanya Dhanes (dan Claude-nya) yang mengubah file ini. Cara pakai status ada di [Board](Board.md).
+
+## Berkas yang sedang saya buka
+
+Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
+
+- (kosong)
+
+## Permintaan untuk Alek
+
+- (kosong)
+
+## M0 Fondasi
+
+### [ ] D-01 Setujui fondasi bersama Alek
+- **Tunggu:** tidak ada. Dikerjakan berdua dalam satu duduk, bersama A-01.
+- **Wilayah:** `src/shared/`, `docs/00-Dasar/`
+- **Baca dulu:** [Kontrak Inti](../00-Dasar/Kontrak-Inti.md), [Kontrak Data](../03-Teknis/Kontrak-Data.md)
+- **Kerjakan:** baca `Types`, `Net`, `Tuning`, `LevelCatalog`; ubah yang tidak cocok; buat Group Roblox dan place uji masing-masing; putuskan ADR yang masih "Diusulkan".
+- **Coba:** `rojo build` untuk dua project berhasil di dua komputer. Tekan Play di Studio, Output menampilkan `[Tests] … checks passed`.
+
+### [ ] D-02 Kit UI "Klinik Mainan"
+- **Tunggu:** D-01
+- **Wilayah:** `src/sharedClient/UI/`, `assets/ui/`
+- **Baca dulu:** [UI](../04-Seni/UI.md)
+- **Kerjakan:** `Style` (warna, huruf), tombol, kartu, bilah, jendela, bintang, dan penyesuaian ukuran layar. Boleh mengambil ide dari `Style.luau` di repo ngeBEDAHkuy.
+- **Tidak termasuk:** layar jadi. Ini cuma komponennya.
+- **Coba:** layar contoh yang memajang semua komponen, dicek di emulator HP kecil dan PC.
+
+### [ ] D-03 PlayerData
+- **Tunggu:** D-01, dan keputusan pustaka di [ADR](../07-Keputusan/README.md)
+- **Wilayah:** `src/sharedServer/`
+- **Baca dulu:** [Data Pemain](../03-Teknis/Data-Pemain.md)
+- **Kerjakan:** muat, simpan, kunci sesi, versi data, dan fungsi `getProgress`, `recordResult`, `canPlay`.
+- **Coba:** dapat bintang, keluar, masuk lagi, bintang masih ada. Buka dua sesi bersamaan, data tidak tertimpa.
+
+### [ ] D-04 Kerangka Lobby
+- **Tunggu:** D-01
+- **Wilayah:** `src/lobby/`, `lobby.project.json`, `assets/maps/Lobby.rbxm`
+- **Baca dulu:** [Lobby](../01-Desain/Lobby.md)
+- **Kerjakan:** ruang greybox: tempat muncul, 4 pad pesta, papan level, pojok latihan lempar, dan tempat kosong untuk toko.
+- **Coba:** Local Server 4 pemain, semua bisa berkeliling tanpa tersangkut.
+
+## M1 Bisa dimainkan
+
+### [ ] D-05 Pad pesta
+- **Tunggu:** D-04, D-02
+- **Wilayah:** `src/lobby/`
+- **Kerjakan:** masuk/keluar pad, pemimpin, hitung mundur, batal kalau pemimpin pergi, maksimal 4.
+- **Coba:** Local Server 4 pemain: gabung, keluar di tengah hitungan, pemimpin keluar.
+
+### [ ] D-06 Papan level
+- **Tunggu:** D-02, D-03, D-04
+- **Wilayah:** `src/lobby/`
+- **Kerjakan:** 15 level per bab dengan bintang, kunci, dan syarat bintang dari `LevelCatalog`. Hanya pemimpin yang memilih.
+- **Coba:** akun baru hanya bisa memilih L01. Setelah 1 bintang, L02 terbuka.
+
+### [ ] D-07 Teleport ke Hospital dan balik
+- **Tunggu:** D-05, D-06
+- **Wilayah:** `src/lobby/`
+- **Baca dulu:** [Jaringan](../03-Teknis/Jaringan.md)
+- **Kerjakan:** server pribadi per pesta, layar tunggu, coba ulang kalau gagal, dan sambutan saat kembali.
+- **Coba:** di experience uji yang sudah dipublikasikan: 2 akun sampai di server yang sama, lalu kembali.
+
+### [ ] D-08 Lobby jadi cantik
+- **Tunggu:** D-04
+- **Wilayah:** `assets/blender/Lobby*`, `assets/maps/Lobby.rbxm`
+- **Baca dulu:** [Art Bible](../04-Seni/Art-Bible.md), [Pipeline Blender](../04-Seni/Pipeline-Blender.md)
+- **Coba:** emulator HP lancar, pad dan papan level langsung terlihat dari tempat muncul.
+
+### [ ] D-09 Baju dokter dan pojok latihan
+- **Tunggu:** D-04
+- **Wilayah:** `src/lobby/`, `src/sharedClient/`
+- **Kerjakan:** 4 warna dokter, topi, dan boneka pasien yang bisa dilempar sambil menunggu teman. Pojok ini memakai modul lempar dari A-03; selama belum ada, pakai bola biasa.
+- **Coba:** 2 pemain bisa saling lempar boneka sambil menunggu hitungan.
+
+### [ ] D-10 Gerbang M1 bersama Alek
+- **Tunggu:** D-07, A-10
+- **Kerjakan:** jalankan daftar gerbang M1 di [Roadmap](Roadmap.md) dan isi [Playtest](Playtest.md) dari minimal 5 orang luar.
+
+## M2 Bab 1 tamat
+
+### [ ] D-11 L04 Noodle Arms
+- **Tunggu:** D-10
+- **Wilayah:** `Levels/L04`, `maps/L04`, `Machines/CastStation`, `Tasks/CastWrap`, `Events/RunawayTrolley`
+- **Baca dulu:** [L04](../02-Level/L04-Noodle-Arms.md)
+- **Coba:** daftar "Selesai kalau" di dokumen level.
+
+### [ ] D-12 L05 Market Day (Ujian)
+- **Tunggu:** D-11
+- **Wilayah:** `Levels/L05`, `maps/L05`, `Events/Ambulance`
+- **Baca dulu:** [L05](../02-Level/L05-Market-Day.md)
+- **Coba:** daftar "Selesai kalau" di dokumen level.
+
+### [ ] D-13 Analytics
+- **Tunggu:** D-03
+- **Wilayah:** `src/sharedServer/Analytics.luau`
+- **Baca dulu:** [Analytics](../03-Teknis/Analytics.md)
+- **Coba:** main L01 di experience uji, event mulai dan selesai muncul di Creator Dashboard.
+
+### [ ] D-14 Terjemahan Indonesia
+- **Tunggu:** D-10
+- **Wilayah:** `src/shared/` (PR kecil), `src/sharedClient/UI/`
+- **Coba:** ganti bahasa akun ke Indonesia, tidak ada teks Inggris tersisa di L01 sampai L03.
+
+## M3 Uji terbatas
+
+### [ ] D-15 L08 Wash Your Hands
+- **Tunggu:** D-12, A-14
+- **Wilayah:** `Levels/L08`, `maps/L08`, `Machines/{KitRack,Sink}`, `Tasks/ScrubKit`, `Events/DirtyKits`
+- **Baca dulu:** [L08](../02-Level/L08-Wash-Your-Hands.md)
+- **Coba:** daftar "Selesai kalau" di dokumen level.
+
+### [ ] D-16 L09 Clear!
+- **Tunggu:** D-15
+- **Wilayah:** `Levels/L09`, `maps/L09`, `Machines/Defib`, `Tasks/Shock`, `Events/CardiacArrest`
+- **Baca dulu:** [L09](../02-Level/L09-Clear.md)
+- **Coba:** daftar "Selesai kalau" di dokumen level.
+
+### [ ] D-17 Persiapan publik
+- **Tunggu:** D-12
+- **Wilayah:** `docs/05-Bisnis/`
+- **Baca dulu:** [Peluncuran](../05-Bisnis/Peluncuran.md)
+- **Kerjakan:** verifikasi kreator, syarat akses di bawah 16 tahun, kuesioner konten, cek nama di Roblox, ikon dan thumbnail pertama. **Mulai lebih awal**, karena sebagian syarat butuh waktu tunggu dari Roblox.
+
+## M4 Monetisasi dan rilis awal
+
+Jangan mulai sebelum gerbang M3 lolos.
+
+### [ ] D-18 Koin dan toko
+- **Tunggu:** gerbang M3 (A-18)
+- **Wilayah:** `src/lobby/`, `src/sharedServer/`
+- **Baca dulu:** [Monetisasi](../05-Bisnis/Monetisasi.md), [Katalog Produk](../05-Bisnis/Katalog-Produk.md)
+
+### [ ] D-19 Pembelian Robux
+- **Tunggu:** D-18
+- **Wilayah:** `src/sharedServer/Purchases.luau`
+- **Coba:** beli barang uji, matikan server tepat setelah beli, masuk lagi: barang diterima tepat satu kali.
+
+### [ ] D-20 Pohon skill
+- **Tunggu:** D-18
+- **Wilayah:** `src/lobby/`, `src/sharedServer/`, `src/shared/` (PR kecil)
+- **Baca dulu:** [Skill dan Perk](../05-Bisnis/Skill-dan-Perk.md)
+- **Tidak termasuk:** efek di dalam ronde, itu A-19.
+
+### [ ] D-21 Langganan
+- **Tunggu:** D-19
+- **Coba:** langganan aktif, habis, dan diperpanjang, semuanya terbaca benar oleh server.
+
+### [ ] D-22 Rilis awal bersama Alek
+- **Tunggu:** D-17, D-19, D-20, A-19
+- **Kerjakan:** daftar periksa hari rilis di [Peluncuran](../05-Bisnis/Peluncuran.md).
+
+## M5 Bab 3 tamat
+
+### [ ] D-23 L13 Shake It Up
+- **Tunggu:** D-22, A-21
+- **Wilayah:** `Levels/L13`, `maps/L13`, `Machines/Mixer`, `Tasks/MixShake`, `Events/Storm`
+- **Baca dulu:** [L13](../02-Level/L13-Shake-It-Up.md)
+
+### [ ] D-24 L15 Outbreak at Sea (Ujian)
+- **Tunggu:** D-23, A-22
+- **Wilayah:** `Levels/L15`, `maps/L15`, `Events/BigOutbreak`
+- **Baca dulu:** [L15](../02-Level/L15-Outbreak-at-Sea.md)
+
+## Ide
+
+- (kosong)
