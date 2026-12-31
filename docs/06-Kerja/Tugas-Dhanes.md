@@ -37,7 +37,7 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 - **Baca dulu:** [Data Pemain](../03-Teknis/Data-Pemain.md)
 - **Kerjakan:** muat, simpan, kunci sesi, versi data, dan fungsi `getProgress`, `recordResult`, `canPlay`.
 - **Coba:** dapat bintang, keluar, masuk lagi, bintang masih ada. Buka dua sesi bersamaan, data tidak tertimpa.
-- **Hasil:** `PlayerData` jalan di Lobby dengan data sementara Studio: simpan, lepas kunci saat keluar, muat lagi, `commit` tepat satu kali, teleport batal, simpan gagal, dan data versi lebih baru ditolak. Kunci dari server lain ditiru lewat data buatan, dan bintang setelah masuk lagi dicek dengan salinan data karena Studio memberi ID baru. Belum: DataStore sungguhan, dua server sungguhan, dan akun yang sama masuk dua kali; butuh experience uji. Angka hadiah Coins masih di `ProfileRules.luau`, perlu PR kecil untuk pindah ke `Tuning.luau`.
+- **Hasil:** `PlayerData` jalan di Lobby dengan data sementara Studio: simpan, lepas kunci saat keluar, muat lagi, `commit` tepat satu kali, teleport batal, simpan gagal, dan data versi lebih baru ditolak. Kunci dari server lain ditiru lewat data buatan, dan bintang setelah masuk lagi dicek dengan salinan data karena Studio memberi ID baru. Belum: DataStore sungguhan, dua server sungguhan, dan akun yang sama masuk dua kali; butuh experience uji.
 
 ### [~] D-04 Kerangka Lobby
 - **Tunggu:** D-01
