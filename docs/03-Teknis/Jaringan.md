@@ -59,7 +59,7 @@ Laju ditulis `isi ulang per detik / isi maksimum`.
 | `KickMember` | C→S | `userId` | Pemimpin, target anggota lain di pad yang sama | 1 / 2 |
 | `PlaySolo` | C→S | kosong | Tidak di pad, tidak sedang berangkat. Level dipilih server; data yang belum termuat berarti L01 tanpa simpan | 0,2 / 1 |
 | `PartyAgain` | C→S | kosong | Datang bersama dari Hospital, belum lewat 60 detik, ada pad kosong | 0,5 / 2 |
-| `Equip` | C→S | `slot`, `itemId` | Slot ada, barang dimiliki | 2 / 5 |
+| `Equip` | C→S | `slot`, `itemId` | Slot `Suit` atau `Hat`, barang gratis atau dimiliki | 2 / 5 |
 | `PartyChanged` | S→C | `party?` | Dikirim ke anggota pad. Kosong = keluar. Isinya tipe `Party` di `PadPanel.luau`; anggota pertama adalah pemimpin | |
 
 Masuk pad tidak memakai remote. Server melihat posisi karakter.
@@ -70,8 +70,8 @@ Toko dan skill menambah remote di M4: `BuyWithCoins`, `SetActiveSkills`, `Select
 
 | Remote | Arah | Payload | Pemeriksaan server | Laju |
 |---|---|---|---|---|
-| `Act` | C→S | `facing`, `targetId?` | Tidak tumbang, tidak sedang task. Server mencari target sendiri dengan urutan [Gameplay Inti §4](../01-Desain/Gameplay-Inti.md#4-prioritas-tombol-aksi). `targetId` hanya dipakai kalau sah dan dalam jarak server | 6 / 8 |
-| `Throw` | C→S | `facing` | Memegang sesuatu, atau sedang di `BoosterBlaster`. Tidak tumbang, tidak sedang task | 4 / 4 |
+| `Act` (dua place) | C→S | `facing`, `targetId?` | Lobby: pengirim di pojok lempar, tangan kosong, `targetId` nama boneka yang bebas dan dalam jarak. Hospital: tidak tumbang, tidak sedang task. Server mencari target sendiri dengan urutan [Gameplay Inti §4](../01-Desain/Gameplay-Inti.md#4-prioritas-tombol-aksi). `targetId` hanya dipakai kalau sah dan dalam jarak server | 6 / 8 |
+| `Throw` (dua place) | C→S | `facing` | Memegang sesuatu, atau sedang di `BoosterBlaster`. Tidak tumbang, tidak sedang task | 4 / 4 |
 | `HighFive` | C→S | kosong | Jeda 14 detik lewat, tidak sedang task | 1 / 2 |
 | `Ping` | C→S | `kind`, `targetId?` | Jenis dikenal, target ada, 3 per 6 detik | 1 / 3 |
 | `TaskStep` | C→S | `sessionId`, `kind`, `value?` | Sesi milik pengirim dan masih terbuka, `kind` dikenal modul mesin | 10 / 15 |

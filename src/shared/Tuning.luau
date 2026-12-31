@@ -42,6 +42,14 @@ local Tuning = {
 		patient = { speed = 28, lift = 15, toMachineSeconds = 0.77, toFriendSeconds = 0.77 },
 		catchRadius = 2.8,
 		catchHeight = 7,
+		maxLead = 6, -- how far ahead of a running friend the throw is aimed
+	},
+
+	-- Throwing corner in the Lobby. Docs: docs/01-Desain/Lobby.md §6.
+	Practice = {
+		dollIdleSeconds = 20, -- an untouched doll goes back to the rack
+		bedTravel = 4.5, -- the moving bed goes this far each way
+		bedSeconds = 7, -- there and back
 	},
 
 	Items = { maxOnFloor = 24, floorLifetime = 45 }, -- lifetime: potions and donor hearts only

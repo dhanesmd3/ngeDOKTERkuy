@@ -22,6 +22,8 @@ Net.remotes = {
 	-- Both places, client -> server
 	ClientReady = { place = "Both", from = "Client", rate = 0.2, burst = 2, fields = {} },
 	Emote = { place = "Both", from = "Client", rate = 0.5, burst = 2, fields = { emoteId = "string" } },
+	Act = { place = "Both", from = "Client", rate = 6, burst = 8, fields = { facing = "Vector3", targetId = "string?" } },
+	Throw = { place = "Both", from = "Client", rate = 4, burst = 4, fields = { facing = "Vector3" } },
 	SetSetting = { place = "Both", from = "Client", rate = 2, burst = 10, fields = { key = "string", value = "any" } },
 
 	-- Both places, server -> client
@@ -45,8 +47,6 @@ Net.remotes = {
 	PartyChanged = { place = "Lobby", from = "Server", fields = { party = "table?" } },
 
 	-- Hospital, client -> server
-	Act = { place = "Hospital", from = "Client", rate = 6, burst = 8, fields = { facing = "Vector3", targetId = "string?" } },
-	Throw = { place = "Hospital", from = "Client", rate = 4, burst = 4, fields = { facing = "Vector3" } },
 	HighFive = { place = "Hospital", from = "Client", rate = 1, burst = 2, fields = {} },
 	Ping = { place = "Hospital", from = "Client", rate = 1, burst = 3, fields = { kind = "string", targetId = "string?" } },
 	TaskStep = {
