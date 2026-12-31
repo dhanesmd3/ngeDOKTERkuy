@@ -37,7 +37,7 @@ Text.register({
 
 local ARC_DOTS = 9
 local SPIN = 7 -- radians per second
-local DOLL_BOTTOM = 0.5
+local DOLL_BOTTOM = 0.7
 local CONFETTI = 16
 local JUMP_HEIGHT = { phone = 100, tablet = 220 } -- room for Roblox's own jump button
 

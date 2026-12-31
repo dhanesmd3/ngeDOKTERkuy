@@ -34,7 +34,7 @@ type Doll = {
 }
 
 local HOLD_OFFSET = CFrame.new(0, 0.3, -1.7) -- in front of the chest
-local DOLL_BOTTOM = 0.5 -- from the middle of the body to the floor
+local DOLL_BOTTOM = 0.7 -- from the middle of the body to the floor
 local BONK_REACH = 1.6
 local BOUNCE_STUDS = 3
 local BOUNCE_LIFT = 12
