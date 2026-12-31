@@ -19,4 +19,10 @@ passed += require(script.Parent.SharedSpec)(
 passed += require(script.Parent.UISpec)(require(UI.Scale), require(UI.Text), require(UI.Meter))
 passed += require(script.Parent.ProfileSpec)(require(ServerScriptService.SharedServer.ProfileRules))
 
+-- The Lobby's own rules only exist in the Lobby place.
+local partyRules = ServerScriptService.Server:FindFirstChild("PartyRules")
+if partyRules then
+	passed += require(script.Parent.PartySpec)(require(partyRules))
+end
+
 print(`[Tests] {passed} checks passed`)
