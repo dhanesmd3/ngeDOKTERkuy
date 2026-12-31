@@ -160,6 +160,19 @@ local Tuning = {
 
 	Round = { secondsByChapter = { 180, 210, 240 }, internPower = 0.6, internJoinDelay = 10 },
 
+	-- Saved Coins after a round. Docs: docs/05-Bisnis/Monetisasi.md §3.
+	Coins = { roundBase = 30, roundPerStar = 25, chapterMultiplier = { 1, 1.2, 1.4 }, newStar = 75, daily = 100 },
+
+	-- Party pads in the Lobby. Docs: docs/01-Desain/Lobby.md §3. Party size: TeleportContract.maxParty.
+	Party = {
+		joinSeconds = 0.5, -- standing on the pad this long joins the party
+		countdownSeconds = 10,
+		readySeconds = 3, -- countdown when everyone is ready, and nobody may join below it
+		removedSeconds = 60, -- how long a removed player is kept out
+		idleWarnSeconds = 45,
+		idleSeconds = 60, -- the leader is moved off the pad
+	},
+
 	Server = { simulationHz = 20, positionTolerance = 1.35 },
 }
 

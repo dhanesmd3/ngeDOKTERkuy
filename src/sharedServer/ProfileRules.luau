@@ -5,6 +5,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local LevelCatalog = require(ReplicatedStorage.Shared.LevelCatalog)
+local Tuning = require(ReplicatedStorage.Shared.Tuning)
 local Types = require(ReplicatedStorage.Shared.Types)
 
 -- `saveMark` goes up with every PlayerData.commit, so a finished save can be recognized.
@@ -15,12 +16,6 @@ export type Reward = { round: number, newStars: number, daily: number }
 -- migrations[1] turns version 1 into 2, and so on. Never change one after it shipped.
 -- A new field with a default needs no migration, only a line in `template`.
 local MIGRATIONS: { Migration } = {}
-
-local ROUND_BASE = 30
-local ROUND_PER_STAR = 25
-local CHAPTER_MULTIPLIER = { 1, 1.2, 1.4 }
-local NEW_STAR = 75
-local DAILY_BONUS = 100
 
 local PURCHASE_KEEP_SECONDS = 60 * 24 * 60 * 60
 local PURCHASE_KEEP_COUNT = 200
@@ -81,10 +76,11 @@ function ProfileRules.applyResult(data: Types.PlayerProfile, result: Types.Round
 		data.lessonTickets += 1
 	end
 
+	local pay = Tuning.Coins
 	local reward = {
-		round = math.round((ROUND_BASE + ROUND_PER_STAR * result.stars) * CHAPTER_MULTIPLIER[entry.chapter]),
-		newStars = NEW_STAR * (progress.stars - starsBefore),
-		daily = if data.lastDailyBonus < today then DAILY_BONUS else 0,
+		round = math.round((pay.roundBase + pay.roundPerStar * result.stars) * pay.chapterMultiplier[entry.chapter]),
+		newStars = pay.newStar * (progress.stars - starsBefore),
+		daily = if data.lastDailyBonus < today then pay.daily else 0,
 	}
 	if reward.daily > 0 then
 		data.lastDailyBonus = today
