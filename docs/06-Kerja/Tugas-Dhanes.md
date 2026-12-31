@@ -72,11 +72,12 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 - **Coba:** di experience uji yang sudah dipublikasikan: 2 akun sampai di server yang sama, lalu kembali.
 - **Hasil:** sisi Lobby selesai: satu server pribadi per pesta, layar tunggu, ulangan 1, 2, 4 detik, susulan untuk yang tertinggal, Play solo, main L01 tanpa simpan, dan sambutan saat pulang. Dicek dengan 4 client di Local Server yang digerakkan skrip (38 pemeriksaan) memakai teleport tiruan; `TeleportAsync` asli dipanggil di Studio dan gagalnya ditangani dengan rapi. **Belum: langkah Coba**, karena kedua place belum dipublikasikan dan ID-nya belum ada di `Assets.places`. Belum dibuat: gambar mesin baru di layar tunggu dan pesan "New version! One moment.".
 
-### [ ] D-08 Lobby jadi cantik
+### [~] D-08 Lobby jadi cantik
 - **Tunggu:** D-04
-- **Wilayah:** `assets/blender/Lobby*`, `assets/maps/Lobby.rbxm`
+- **Wilayah:** `assets/blender/Lobby*`, `assets/maps/Lobby.rbxm`, `lobby.project.json` (cahaya)
 - **Baca dulu:** [Art Bible](../04-Seni/Art-Bible.md), [Pipeline Blender](../04-Seni/Pipeline-Blender.md)
 - **Coba:** emulator HP lancar, pad dan papan level langsung terlihat dari tempat muncul.
+- **Hasil:** halaman klinik mainan lengkap: gedung klinik, 4 pad berkursi warna, papan level dengan tiga bangunan bab, pojok lempar, pojok baju, toko, ambulans, dan cahaya cerah di `lobby.project.json`. Semuanya dari Part, bukan mesh Blender, karena mesh harus diunggah orang dulu. Diukur di Studio: 556 Part, paling banyak 36 draw call dan 93 ribu segitiga. Pad dan papan terlihat dari tempat muncul di emulator 667 × 375, 844 × 390, 1024 × 768, dan 1920 × 1080, dan 4 client yang digerakkan skrip mencapai 12 tempat tanpa tersendat. Belum: kelancaran di HP sungguhan. Toko, pojok baju, dan pojok lempar baru bentuknya.
 
 ### [ ] D-09 Baju dokter dan pojok latihan
 - **Tunggu:** D-04

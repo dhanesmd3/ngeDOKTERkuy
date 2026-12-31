@@ -38,7 +38,7 @@ Dinding, lantai, dan tabrakan greybox dibuat dari Part di Studio. `Map_Lxx` di b
 
 | Nama berkas | Jenis | Isi | Pemilik | Tahap | P | Status |
 |---|---|---|---|---|---|---|
-| `Lobby.rbxm` di `assets/maps/` | Map | Susunan Part: tempat muncul, 4 pad, papan, pojok lempar, toko tertutup | Dhanes | M0 | 1 | greybox |
+| `Lobby.rbxm` di `assets/maps/` | Map | Susunan Part: halaman klinik, 4 pad, papan, pojok lempar, pojok baju, toko tertutup | Dhanes | M0 | 1 | final |
 | `Lobby_Shell` | Bangunan | Halaman klinik mainan: lantai, pagar rendah, pintu masuk | Dhanes | M1 | 2 | belum |
 | `Lobby_Pad` | Bangunan | Pad bundar 4 kursi mainan + papan kecil | Dhanes | M1 | 1 | belum |
 | `Lobby_LevelBoard` | Bangunan | Papan tiga bab: klinik, rumah sakit kota, kapal | Dhanes | M1 | 1 | belum |
@@ -48,6 +48,8 @@ Dinding, lantai, dan tabrakan greybox dibuat dari Part di Studio. `Map_Lxx` di b
 | `Lobby_RecordWall` | Bangunan | Dinding rekor pribadi | Dhanes | M2 | 3 | belum |
 | `Lobby_Shop` | Bangunan | Toko: rak, meja kasir, tirai | Dhanes | M4 | 1 | belum |
 | `Prop_LobbyDecor` | Hiasan | Bangku, balon, ambulans mainan parkir | Dhanes | M1 | 3 | belum |
+
+Halaman, pad, papan, pojok lempar, pojok baju, toko, dan hiasan di atas sudah punya versi Part di `Lobby.rbxm` (D-08). Model Blender-nya baru perlu dibuat kalau versi Part dirasa kurang, karena mesh harus diunggah orang dulu.
 
 ## Bab 1: Clinic
 
