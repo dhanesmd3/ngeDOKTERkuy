@@ -23,6 +23,7 @@ passed += require(script.Parent.ProfileSpec)(require(ServerScriptService.SharedS
 local partyRules = ServerScriptService.Server:FindFirstChild("PartyRules")
 if partyRules then
 	passed += require(script.Parent.PartySpec)(require(partyRules))
+	passed += require(script.Parent.DepartureSpec)(require(ServerScriptService.Server.Departure), require(Shared.Tuning))
 	local boardRules = game:GetService("StarterPlayer").StarterPlayerScripts.Client.BoardRules
 	passed += require(script.Parent.BoardSpec)(require(boardRules), require(Shared.LevelCatalog))
 end

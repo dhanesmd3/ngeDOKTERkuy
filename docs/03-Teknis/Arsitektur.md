@@ -128,11 +128,13 @@ Pemilik: Dhanes.
 | Server | `PartyRules` | Aturan satu pad sebagai fungsi murni: pemimpin, level, hitung mundur, siapa yang ditolak |
 | Server | `Pads` | Siapa berdiri di pad mana, permintaan dari panel, dan kiriman ke client |
 | Server | `Departure` | Teleport, ulangan, kegagalan |
+| Server | `Welcome` | Pemain yang pulang dari Hospital: muncul dekat pad dan "Party up again" |
 | Server | `Wardrobe` | Baju dan topi |
 | Server | `Shop` (M4) | Belanja Coins |
 | Client | `PadPanel`, `LevelBoard`, `WardrobeView`, `ShopView` (M4) | Tampilan |
 | Client | `BoardRules` | Keadaan tiap level di papan dan alasan terkuncinya, sebagai fungsi murni |
 | Client | `WallBoard` | Papan besar di belakang pad |
+| Client | `WaitScreen`, `PlayButtons` | Layar tunggu saat berangkat; tombol "Play solo" dan "Party up again" |
 | Client | `PadSigns` | Papan kecil di tiap pad dan mahkota pemimpin, dari atribut |
 | Client | `Practice` | Ruang latihan lempar |
 

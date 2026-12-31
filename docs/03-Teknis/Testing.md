@@ -20,6 +20,7 @@ Berkas di `tests/`:
 | `ProfileSpec.luau` | Hadiah ronde, migrasi, dan tanda terima di `ProfileRules` |
 | `PartySpec.luau` | Aturan pad pesta di `PartyRules`. Hanya jalan di Lobby |
 | `BoardSpec.luau` | Keadaan level di `BoardRules`, dicocokkan dengan `LevelCatalog`. Hanya jalan di Lobby |
+| `DepartureSpec.luau` | Jeda ulangan teleport di `Departure`. Hanya jalan di Lobby |
 | `Run.server.luau` | Menjalankan semua spec saat Play. Diam di server asli |
 
 Tekan Play. Output harus memuat `[Tests] … checks passed`. Baris merah dengan pesan = gagal.
@@ -80,7 +81,7 @@ Test → Clients and Servers → 2 pemain. Yang selalu dicoba:
 
 ## 4. Teleport
 
-Menurut [dokumen teleport](https://create.roblox.com/docs/projects/teleport), `TeleportAsync` bisa diuji di mode Test dan Team Test Studio tanpa mempublikasikan perubahan. Tempat tujuan terbuka sebagai server uji baru. **Belum kami coba di proyek ini.**
+Menurut [dokumen teleport](https://create.roblox.com/docs/projects/teleport), `TeleportAsync` bisa diuji di mode Test dan Team Test Studio tanpa mempublikasikan perubahan. Tempat tujuan terbuka sebagai server uji baru. **Belum kami coba di proyek ini**, karena kedua place belum dipublikasikan. Di place lokal, `TeleportAsync` selalu gagal, jadi yang bisa dicek di sana hanya layar tunggu, ulangan, dan pesan gagalnya.
 
 Batasnya:
 
