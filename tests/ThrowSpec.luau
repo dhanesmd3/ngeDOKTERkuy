@@ -42,7 +42,7 @@ return function(ThrowRules: any, Outfits: any, Tuning: any): number
 	for _, suit in Outfits.suits do
 		patterns[suit.pattern] = true
 	end
-	check(#Outfits.suits == 4 and patterns.Plain and patterns.Stripe and patterns.Dots and patterns.Cross, "4 suits, 4 patterns")
+	check(#Outfits.suits == 4 and patterns.Plain and patterns.Stripe and patterns.Dots and patterns.Ring, "4 suits, 4 patterns")
 	check(#Outfits.hats == 3, "3 hats")
 	local start = Outfits.default(-3)
 	check(Outfits.isValid("Suit", start.Suit) and Outfits.isValid("Hat", start.Hat), "the default outfit exists")
