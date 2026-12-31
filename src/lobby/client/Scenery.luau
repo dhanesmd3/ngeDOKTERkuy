@@ -29,6 +29,7 @@ local ROTOR_SPEED = 0.8 -- radians per second: idling, not taking off
 local BLINK_SECONDS = 0.9 -- soft and slow, nobody gets a flashing light
 local BOUNCE_SPEED = 78 -- studs per second, about 15 studs high
 local BOUNCE_PAUSE = 0.3
+local BOUNCE_PUSH = 0.3 -- deeper and the springs go through the frame
 
 local Scenery = {}
 
@@ -60,8 +61,11 @@ end
 -- A rotor blade carries the point it turns around.
 local function spin(blade: BasePart, center: Vector3)
 	local offset = blade.CFrame - center
-	RunService.PreRender:Connect(function()
+	local turning = RunService.PreRender:Connect(function()
 		blade.CFrame = CFrame.Angles(0, workspace:GetServerTimeNow() * ROTOR_SPEED % (2 * math.pi), 0) * offset + center
+	end)
+	blade.Destroying:Once(function()
+		turning:Disconnect()
 	end)
 end
 
@@ -76,8 +80,18 @@ end
 
 -- Only the player's own character bounces here; everybody else bounces on their own screen.
 local function makeBouncy(bed: BasePart)
-	local rest = bed.CFrame
+	local rest: { [BasePart]: CFrame } = {}
 	local last = 0
+	-- The bed and what lies on it: the mattress and the blanket are parts of their own.
+	local function push()
+		for _, part in (bed.Parent :: Instance):GetChildren() do
+			if part:IsA("BasePart") and (part == bed or part:GetAttribute("With") == bed.Name) then
+				rest[part] = rest[part] or part.CFrame
+				part.CFrame = rest[part] - Vector3.new(0, BOUNCE_PUSH, 0)
+				TweenService:Create(part, TweenInfo.new(0.5, Enum.EasingStyle.Elastic), { CFrame = rest[part] }):Play()
+			end
+		end
+	end
 	bed.Touched:Connect(function(part)
 		local character = Players.LocalPlayer.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -93,8 +107,7 @@ local function makeBouncy(bed: BasePart)
 		humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
 		local speed = root.AssemblyLinearVelocity
 		root.AssemblyLinearVelocity = Vector3.new(speed.X, BOUNCE_SPEED, speed.Z)
-		bed.CFrame = rest - Vector3.new(0, 0.4, 0)
-		TweenService:Create(bed, TweenInfo.new(0.5, Enum.EasingStyle.Elastic), { CFrame = rest }):Play()
+		push()
 	end)
 end
 
@@ -103,14 +116,15 @@ local function add(thing: Instance)
 		return
 	end
 	local center = thing:GetAttribute("Center")
+	local turn = thing:GetAttribute("Blink") -- "First" or "Second"
 	if thing:GetAttribute("Words") then
 		write(thing)
 	elseif center then
 		spin(thing, center)
 	elseif thing:GetAttribute("Bouncy") then
 		makeBouncy(thing)
-	elseif thing.Name == "LightA" or thing.Name == "LightB" then
-		blink(thing, thing.Name == "LightA")
+	elseif turn then
+		blink(thing, turn == "First")
 	end
 end
 
