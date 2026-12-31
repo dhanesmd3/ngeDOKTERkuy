@@ -19,6 +19,23 @@
     "Workspace": {
       "$ignoreUnknownInstances": true,
       "Lobby": { "$path": "assets/maps/Lobby.rbxm" }
+    },
+    "Lighting": {
+      "$properties": {
+        "ClockTime": 14.2,
+        "GeographicLatitude": 35,
+        "Brightness": 1.1,
+        "ExposureCompensation": -0.15,
+        "Ambient": [0.38, 0.4, 0.43],
+        "OutdoorAmbient": [0.4, 0.42, 0.46],
+        "EnvironmentDiffuseScale": 0.3,
+        "EnvironmentSpecularScale": 0,
+        "ShadowSoftness": 0.5
+      },
+      "ColorCorrection": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": { "Saturation": 0.12, "Contrast": 0.04 }
+      }
     }
   }
 }
