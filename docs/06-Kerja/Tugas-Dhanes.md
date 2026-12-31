@@ -49,11 +49,12 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 
 ## M1 Bisa dimainkan
 
-### [ ] D-05 Pad pesta
+### [~] D-05 Pad pesta
 - **Tunggu:** D-04, D-02
 - **Wilayah:** `src/lobby/`
 - **Kerjakan:** masuk/keluar pad, pemimpin, hitung mundur, batal kalau pemimpin pergi, maksimal 4.
 - **Coba:** Local Server 4 pemain: gabung, keluar di tengah hitungan, pemimpin keluar.
+- **Hasil:** semua aturan di [Lobby §3](../01-Desain/Lobby.md#3-pad-pesta) jalan. Dicek dengan 4 client di Local Server yang digerakkan skrip (29 pemeriksaan, termasuk data ngawur ke remote) dan tampilan 667 × 375. Belum: "Friends only" dengan dua akun yang benar-benar berteman, dan dicoba tangan manusia. Saat hitungan habis, pesta kembali ke pad dengan pesan "The Hospital is not open yet" sampai D-07. Tombol Play solo dan main tanpa simpan ikut D-07.
 
 ### [ ] D-06 Papan level
 - **Tunggu:** D-02, D-03, D-04
