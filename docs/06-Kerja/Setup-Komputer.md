@@ -9,7 +9,7 @@ Untuk Windows 11. Ikuti dari atas, tiap langkah punya cara mengeceknya. Perintah
 | Git, Node.js, VS Code | sudah | cek dulu |
 | Rokit + Rojo 7.7.1 | sudah | belum dicek |
 | Roblox Studio | sudah | belum dicek |
-| **Plugin Rojo di Studio** | **belum** | belum dicek |
+| Plugin Rojo di Studio | sudah, tersambung 31 Des 2026 | belum dicek |
 | Blender 5.3.1 | sudah | belum dicek |
 | Obsidian 1.16 | sudah | belum dicek |
 
@@ -63,7 +63,7 @@ rojo build hospital.project.json -o build/hospital.rbxl
 rojo build lobby.project.json -o build/lobby.rbxl
 ```
 
-Kalau folder `build` belum ada, buat dulu dengan `mkdir build`. Buka `build/hospital.rbxl` di Studio, tekan **Play**, lalu lihat Output (View → Output). Harus muncul `[Tests] … checks passed` dan `[Hospital] server ready`. **Tes ini belum pernah dijalankan**, jadi kalau ada galat, tempel ke Claude.
+Kalau folder `build` belum ada, buat dulu dengan `mkdir build`. Buka `build/hospital.rbxl` di Studio, tekan **Play**, lalu lihat Output (View → Output). Harus muncul `[Tests] … checks passed` dan `[Hospital] server ready`. Terakhir lolos di komputer Dhanes pada 31 Des 2026: 147 pemeriksaan, di Hospital dan Lobby. Kalau ada galat, tempel ke Claude.
 
 ## 5. Sinkron langsung saat mengerjakan
 
@@ -72,6 +72,8 @@ rojo serve hospital.project.json
 ```
 
 Di Studio: Plugins → Rojo → Connect. Untuk Lobby, jalankan `rojo serve lobby.project.json --port 34873` dan ganti nomor port di plugin.
+
+Sebelum menekan **Connect**, cocokkan nama proyek di plugin dengan place yang terbuka. Plugin tetap menawarkan proyek Hospital saat yang terbuka place Lobby.
 
 **Penting:** tiap orang memakai place uji **miliknya sendiri**. Jangan menyambungkan dua Rojo ke satu place Team Create yang sama, karena keduanya akan saling menimpa.
 
@@ -133,6 +135,7 @@ Semuanya lewat Rokit. Putuskan berdua di D-01/A-01, tercatat di [ADR](../07-Kepu
 |---|---|---|
 | `rokit` tidak dikenali | Terminal dibuka sebelum pemasangan | Tutup semua terminal, buka lagi |
 | Rojo tidak bisa tersambung | Versi plugin dan CLI berbeda | `rojo plugin install`, buka ulang Studio |
+| Jendela "Confirm sync" Rojo tidak bisa diklik | Pernah terjadi setelah Play ditekan saat jendela itu masih terbuka | Tutup dan buka ulang Studio, tekan **Accept** dulu, baru Play |
 | Script balik ke versi lama | Diubah di Studio, bukan di disk | Ubah di VS Code atau lewat Claude |
 | Teleport gagal di Studio | Mode Play biasa. Menurut dokumen Roblox bisa dicoba di mode Test/Team Test, belum kami buktikan | Uji di experience uji yang dipublikasikan, lihat [Testing](../03-Teknis/Testing.md) |
 | Data tidak tersimpan di Studio | Akses API mati | Game Settings → Security → nyalakan akses API |
