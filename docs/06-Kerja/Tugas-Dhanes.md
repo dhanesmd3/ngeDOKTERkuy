@@ -14,20 +14,22 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 
 ## M0 Fondasi
 
-### [ ] D-01 Setujui fondasi bersama Alek
+### [~] D-01 Setujui fondasi bersama Alek
 - **Tunggu:** tidak ada. Dikerjakan berdua dalam satu duduk, bersama A-01.
 - **Wilayah:** `src/shared/`, `docs/00-Dasar/`
 - **Baca dulu:** [Kontrak Inti](../00-Dasar/Kontrak-Inti.md), [Kontrak Data](../03-Teknis/Kontrak-Data.md)
 - **Kerjakan:** baca `Types`, `Net`, `Tuning`, `LevelCatalog`; ubah yang tidak cocok; buat Group Roblox dan place uji masing-masing; putuskan ADR yang masih "Diusulkan".
 - **Coba:** `rojo build` untuk dua project berhasil di dua komputer. Tekan Play di Studio, Output menampilkan `[Tests] … checks passed`.
+- **Hasil:** isi `src/shared/` cocok dengan dokumen, jadi tidak ada yang diubah. Build dan tes lolos di komputer Dhanes. Belum: persetujuan 11 ADR berdua, komputer Alek, Group Roblox (ditunda), dan place uji.
 
-### [ ] D-02 Kit UI "Klinik Mainan"
+### [~] D-02 Kit UI "Klinik Mainan"
 - **Tunggu:** D-01
 - **Wilayah:** `src/sharedClient/UI/`, `assets/ui/`
 - **Baca dulu:** [UI](../04-Seni/UI.md)
 - **Kerjakan:** `Style` (warna, huruf), tombol, kartu, bilah, jendela, bintang, dan penyesuaian ukuran layar. Boleh mengambil ide dari `Style.luau` di repo ngeBEDAHkuy.
 - **Tidak termasuk:** layar jadi. Ini cuma komponennya.
 - **Coba:** layar contoh yang memajang semua komponen, dicek di emulator HP kecil dan PC.
+- **Hasil:** semua komponen di [UI §4](../04-Seni/UI.md) ada di `Gallery`, dicek di 667 × 375, 844 × 390, 1024 × 768, dan 1920 × 1080 tanpa area sentuh di bawah 48. Belum: stik gamepad asli (fokus dan tombol B baru lewat simulasi) dan HP sungguhan. Ikon masih karakter sementara.
 
 ### [ ] D-03 PlayerData
 - **Tunggu:** D-01, dan keputusan pustaka di [ADR](../07-Keputusan/README.md)

@@ -4,7 +4,14 @@ if not game:GetService("RunService"):IsStudio() then
 	return
 end
 
-local Shared = game:GetService("ReplicatedStorage").Shared
-local run = require(script.Parent.SharedSpec)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Shared = ReplicatedStorage.Shared
+local UI = ReplicatedStorage.SharedClient.UI
 
-print(`[Tests] {run(require(Shared.LevelCatalog), require(Shared.TeleportContract), require(Shared.Tuning))} checks passed`)
+local passed = require(script.Parent.SharedSpec)(
+	require(Shared.LevelCatalog),
+	require(Shared.TeleportContract),
+	require(Shared.Tuning)
+) + require(script.Parent.UISpec)(require(UI.Scale), require(UI.Text), require(UI.Meter))
+
+print(`[Tests] {passed} checks passed`)
