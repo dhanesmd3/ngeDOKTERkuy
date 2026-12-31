@@ -101,12 +101,12 @@ local function confetti(position: Vector3)
 	end
 end
 
--- The same sign on both sides of the board: three steps and the catches in a row.
-local function drawSign(corner: any, board: BasePart, face: Enum.NormalId)
+-- The board behind the target bed: three steps and the catches in a row.
+local function drawSign(corner: any)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "PracticeSign"
-	gui.Adornee = board
-	gui.Face = face
+	gui.Adornee = corner.HintBoard
+	gui.Face = Enum.NormalId.Back
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 	gui.PixelsPerStud = 50
 	gui.ResetOnSpawn = false
@@ -218,8 +218,7 @@ function Practice.start()
 		task.wait()
 	end
 	local bedStart = corner.MovingBed:GetPivot()
-	drawSign(corner, corner.HintBoard, Enum.NormalId.Back)
-	drawSign(corner, corner.HintFrame, Enum.NormalId.Front)
+	drawSign(corner)
 
 	local ring = marker(Enum.PartType.Cylinder, Vector3.new(0.12, 4, 4), Style.color.primary)
 	ring.Transparency = 0.35
