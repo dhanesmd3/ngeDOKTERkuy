@@ -23,6 +23,8 @@ passed += require(script.Parent.ProfileSpec)(require(ServerScriptService.SharedS
 local partyRules = ServerScriptService.Server:FindFirstChild("PartyRules")
 if partyRules then
 	passed += require(script.Parent.PartySpec)(require(partyRules))
+	local boardRules = game:GetService("StarterPlayer").StarterPlayerScripts.Client.BoardRules
+	passed += require(script.Parent.BoardSpec)(require(boardRules), require(Shared.LevelCatalog))
 end
 
 print(`[Tests] {passed} checks passed`)
