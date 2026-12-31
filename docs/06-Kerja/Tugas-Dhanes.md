@@ -39,12 +39,13 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 - **Coba:** dapat bintang, keluar, masuk lagi, bintang masih ada. Buka dua sesi bersamaan, data tidak tertimpa.
 - **Hasil:** `PlayerData` jalan di Lobby dengan data sementara Studio: simpan, lepas kunci saat keluar, muat lagi, `commit` tepat satu kali, teleport batal, simpan gagal, dan data versi lebih baru ditolak. Kunci dari server lain ditiru lewat data buatan, dan bintang setelah masuk lagi dicek dengan salinan data karena Studio memberi ID baru. Belum: DataStore sungguhan, dua server sungguhan, dan akun yang sama masuk dua kali; butuh experience uji. Angka hadiah Coins masih di `ProfileRules.luau`, perlu PR kecil untuk pindah ke `Tuning.luau`.
 
-### [ ] D-04 Kerangka Lobby
+### [~] D-04 Kerangka Lobby
 - **Tunggu:** D-01
 - **Wilayah:** `src/lobby/`, `lobby.project.json`, `assets/maps/Lobby.rbxm`
 - **Baca dulu:** [Lobby](../01-Desain/Lobby.md)
 - **Kerjakan:** ruang greybox: tempat muncul, 4 pad pesta, papan level, pojok latihan lempar, dan tempat kosong untuk toko.
 - **Coba:** Local Server 4 pemain, semua bisa berkeliling tanpa tersangkut.
+- **Hasil:** map 88 Part, muncul menghadap pad dan papan level, terbaca di 667 × 375. Local Server 4 pemain yang digerakkan skrip: masing-masing mencapai 12 tempat, tersendat 0 kali, dan tidak terjebak setelah jalan asal. Belum: dijalankan tangan manusia dan HP sungguhan. Pad, papan, dan pojok lempar baru bentuknya.
 
 ## M1 Bisa dimainkan
 
