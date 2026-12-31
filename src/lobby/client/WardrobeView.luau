@@ -61,7 +61,7 @@ local function newTile(parent: Instance, slot: string, id: string, count: number
 	button.Parent = parent
 	Scale.watch(button, function(scale)
 		local height = math.max(TILE_HEIGHT, Scale.atLeast(Style.minTouch, scale), Scale.textSize("Body", scale) + 16)
-		button.Size = UDim2.new(1 / count, -8, 0, height)
+		button.Size = UDim2.new(1 / count, -math.ceil(Style.space.s * (count - 1) / count), 0, height)
 	end)
 	return {
 		id = id,
@@ -79,7 +79,6 @@ local function build(): ScreenGui
 	local panel = Card.new(gui, {
 		kind = "Panel",
 		size = UDim2.fromOffset(WIDTH, 0),
-		position = UDim2.new(0.5, 0, 0, Style.space.s),
 		anchor = Vector2.new(0.5, 0),
 	})
 	Scale.apply(panel.root)
@@ -91,7 +90,7 @@ local function build(): ScreenGui
 	edge.Parent = panel.root
 	Style.pad(panel.face, Style.space.l, Style.space.m)
 	Style.list(panel.face, Enum.FillDirection.Vertical, Style.space.m).HorizontalAlignment = Enum.HorizontalAlignment.Center
-	Text.new(panel.face, "wardrobe.title", "Number")
+	local title = Text.new(panel.face, "wardrobe.title", "Number")
 
 	local tiles: { Tile } = {}
 	local function row(order: number): Frame
@@ -119,18 +118,21 @@ local function build(): ScreenGui
 		end
 	end
 	local changed = me.AttributeChanged:Connect(show)
-	gui.Destroying:Once(function()
-		changed:Disconnect()
-	end)
 	show()
 
-	Scale.watch(panel.root, function()
-		local scale = Scale.current().factor
-		local width = math.min(WIDTH, gui.AbsoluteSize.X / scale - 24)
-		panel.root.Size = UDim2.fromOffset(width, 0)
-		local topbar = GuiService.TopbarInset
-		local left = (gui.AbsoluteSize.X - width * scale) / 2 + gui.AbsolutePosition.X
-		panel.root.Position = UDim2.new(0.5, 0, 0, (if left < topbar.Min.X then topbar.Max.Y else Style.space.s) + Style.panelStroke)
+	-- Beside Roblox's own buttons, as high as possible: on a phone the character must stay visible.
+	local function fit()
+		local scale, topbar = Scale.current().factor, GuiService.TopbarInset
+		title.Visible = not Scale.current().isPhone
+		panel.root.Size = UDim2.fromOffset(math.min(WIDTH, (topbar.Width - 2 * Style.space.m) / scale), 0)
+		panel.root.Position =
+			UDim2.fromOffset(topbar.Min.X + topbar.Width / 2 - gui.AbsolutePosition.X, Style.space.s + Style.panelStroke)
+	end
+	Scale.watch(panel.root, fit)
+	local topbarChanged = GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(fit)
+	gui.Destroying:Once(function()
+		changed:Disconnect()
+		topbarChanged:Disconnect()
 	end)
 	return gui
 end
