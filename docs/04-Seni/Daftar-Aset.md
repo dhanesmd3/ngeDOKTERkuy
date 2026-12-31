@@ -25,8 +25,8 @@ Aturan:
 | `Patient_HeadRound` + 5 lainnya | Pasien | 6 bentuk kepala, satu berkas per bentuk, pivot di leher | Alek | M1 | 1 | belum |
 | `Wear_HairBun` + 7 lainnya | Pasien | 8 rambut atau topi pasien, satu berkas per bentuk | Alek | M1 | 2 | belum |
 | `patient_faces.png` | Gambar | 7 wajah: Calm, Impatient, Angry, Scream, Sleep, Dizzy, Happy | Alek | M1 | 1 | belum |
-| `Wear_DoctorCoat` | Baju | Lapisan baju dokter di atas avatar, mesh putih diwarnai kode | Dhanes | M1 | 1 | belum |
-| `Wear_CapPlain`, `Wear_CapStripe`, `Wear_CapDots`, `Wear_CapCross` | Baju | 4 pola topi, satu berkas per pola | Dhanes | M1 | 1 | belum |
+| `Wear_DoctorCoat` | Baju | Lapisan baju dokter di atas avatar, mesh putih diwarnai kode | Dhanes | M1 | 1 | greybox |
+| `Wear_CapPlain`, `Wear_CapStripe`, `Wear_CapDots`, `Wear_CapCross` | Baju | 4 pola topi, satu berkas per pola | Dhanes | M1 | 1 | greybox |
 | `Wear_InternCap` | Karakter | Topi abu dan papan dada Intern. Badannya memakai rig dokter | Alek | M1 | 2 | belum |
 | `Prop_TeamRing` | Penanda | Cincin lantai + panah arah, mesh putih | Alek | M0 | 1 | belum |
 | `Prop_TargetRing` | Penanda | Cincin kuning sasaran lempar dan bayangan kontak | Alek | M0 | 1 | belum |
@@ -43,8 +43,8 @@ Dinding, lantai, dan tabrakan greybox dibuat dari Part di Studio. `Map_Lxx` di b
 | `Lobby_Pad` | Bangunan | Pad bundar 4 kursi mainan + papan kecil | Dhanes | M1 | 1 | belum |
 | `Lobby_LevelBoard` | Bangunan | Papan tiga bab: klinik, rumah sakit kota, kapal | Dhanes | M1 | 1 | belum |
 | `Lobby_ThrowCorner` | Bangunan | Ranjang sasaran, ranjang beroda, rak boneka | Dhanes | M1 | 2 | belum |
-| `Item_PatientDoll` | Barang | Boneka pasien untuk latihan | Dhanes | M1 | 2 | belum |
-| `Lobby_Wardrobe` | Bangunan | Cermin, gantungan baju, boneka pajangan | Dhanes | M1 | 2 | belum |
+| `Item_PatientDoll` | Barang | Boneka pasien untuk latihan | Dhanes | M1 | 2 | greybox |
+| `Lobby_Wardrobe` | Bangunan | Cermin, gantungan baju, boneka pajangan | Dhanes | M1 | 2 | greybox |
 | `Lobby_RecordWall` | Bangunan | Dinding rekor pribadi | Dhanes | M2 | 3 | belum |
 | `Lobby_Shop` | Bangunan | Toko: rak, meja kasir, tirai | Dhanes | M4 | 1 | belum |
 | `Prop_LobbyDecor` | Hiasan | Bangku, balon, ambulans mainan parkir | Dhanes | M1 | 3 | belum |

@@ -127,12 +127,13 @@ Tujuannya membuat orang bermain sambil menunggu dan belajar melempar tanpa dibac
 | Isi | Cara kerja |
 |---|---|
 | Boneka pasien | Diambil dan dilempar dengan modul lempar yang sama dengan level |
-| Ranjang sasaran | Berbunyi dan mengeluarkan konfeti saat kena |
+| Ranjang sasaran | Mengeluarkan konfeti saat kena, lalu boneka kembali ke rak. Bunyi menyusul saat berkas suara sudah ada |
 | Sasaran bergerak | Ranjang beroda yang maju mundur |
 | Penghitung tangkapan | Angka tangkapan beruntun antar pemain, kembali ke 0 saat jatuh |
 | Papan petunjuk | Tiga gambar: ambil, hadap, lempar |
 
-- Kontrol, bantuan bidik, dan tos sama persis dengan di level. Kamera tetap kamera Lobby.
+- Kontrol dan bantuan bidik sama persis dengan di level. Kamera tetap kamera Lobby. Tos menyusul bersama A-03.
+- Teman bertangan kosong menangkap sendiri. Teman yang sudah memegang boneka kena "Bonk!" dan boneka memantul.
 - Tidak ada Coins. Kalau diberi hadiah, orang akan berdiam di sini.
 - Boneka paling banyak 6 di ruangan dan kembali ke rak setelah 20 detik tidak disentuh.
 - Boneka tidak bisa keluar dari pagar rendah, supaya tidak mengganggu pad.
@@ -140,7 +141,7 @@ Tujuannya membuat orang bermain sambil menunggu dan belajar melempar tanpa dibac
 
 ## 7. Ruang ganti
 
-M1: 4 warna baju dan 3 topi, semuanya gratis. Kalau dua orang di pesta memakai warna sama, Hospital memberi warna lain di ronde itu supaya cincin pemain tetap beda. Avatar Roblox tetap dipakai sebagai badan; baju dokter menjadi lapisan luar.
+M1: 4 warna baju dan 3 topi (topi bedah, topi cermin, topi tinggi), semuanya gratis. Panelnya terbuka saat berdiri di panggung bundar depan cermin dan tertutup saat turun. Pola di atas topi mengikuti warna baju, jadi warna tetap terbaca tanpa melihat warna. Yang belum memilih mendapat warna dari UserId-nya. Kalau dua orang di pesta memakai warna sama, Hospital memberi warna lain di ronde itu supaya cincin pemain tetap beda. Avatar Roblox tetap dipakai sebagai badan; baju dokter menjadi lapisan luar.
 
 ## 8. Toko
 

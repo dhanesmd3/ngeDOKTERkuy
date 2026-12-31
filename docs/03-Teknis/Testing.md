@@ -21,6 +21,7 @@ Berkas di `tests/`:
 | `PartySpec.luau` | Aturan pad pesta di `PartyRules`. Hanya jalan di Lobby |
 | `BoardSpec.luau` | Keadaan level di `BoardRules`, dicocokkan dengan `LevelCatalog`. Hanya jalan di Lobby |
 | `DepartureSpec.luau` | Jeda ulangan teleport di `Departure`. Hanya jalan di Lobby |
+| `ThrowSpec.luau` | Pilihan sasaran dan lengkung lemparan di `ThrowRules`, daftar baju di `Outfits` |
 | `Run.server.luau` | Menjalankan semua spec saat Play. Diam di server asli |
 
 Tekan Play. Output harus memuat `[Tests] … checks passed`. Baris merah dengan pesan = gagal.

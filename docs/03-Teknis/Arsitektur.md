@@ -21,8 +21,9 @@ flowchart LR
 | Folder | Di dalam game | Alasan |
 |---|---|---|
 | `src/shared` | `ReplicatedStorage.Shared` | Dibaca server dan client |
+| `src/lobby/shared` | `ReplicatedStorage.Lobby` | Aturan Lobby yang dihitung di dua sisi |
 | `src/sharedServer` | `ServerScriptService.SharedServer` | Tidak pernah sampai ke client |
-| `src/sharedClient` | `ReplicatedStorage.SharedClient` | Satu alamat tetap. Kalau di `StarterPlayerScripts`, isinya disalin ke tiap pemain dan alamat `require`-nya berubah. Isinya hanya UI, tidak ada rahasia |
+| `src/sharedClient` | `ReplicatedStorage.SharedClient` | Satu alamat tetap. Kalau di `StarterPlayerScripts`, isinya disalin ke tiap pemain dan alamat `require`-nya berubah. Isinya UI, baju, dan rumus lemparan; tidak ada rahasia |
 | `src/hospital/shared` | `ReplicatedStorage.Hospital` | Data level dan aturan yang dihitung di dua sisi |
 | `src/<place>/server` | `ServerScriptService.Server` | `init.server.luau` = titik masuk, sisanya anak modulnya |
 | `src/<place>/client` | `StarterPlayerScripts.Client` | `init.client.luau` = titik masuk |
@@ -129,16 +130,23 @@ Pemilik: Dhanes.
 | Server | `Pads` | Siapa berdiri di pad mana, permintaan dari panel, dan kiriman ke client |
 | Server | `Departure` | Teleport, ulangan, kegagalan |
 | Server | `Welcome` | Pemain yang pulang dari Hospital: muncul dekat pad dan "Party up again" |
-| Server | `Wardrobe` | Baju dan topi |
+| Server | `Wardrobe` | Baju dan topi: memeriksa pilihan, memasang, menyimpan ke `equipped` |
+| Server | `Practice` | Pojok lempar: siapa memegang boneka apa, lemparan, tangkapan |
+| Dua sisi | `PracticeField` (`src/lobby/shared`) | Batas pojok lempar, ranjang berjalan, dan daftar sasaran |
 | Server | `Shop` (M4) | Belanja Coins |
 | Client | `PadPanel`, `LevelBoard`, `WardrobeView`, `ShopView` (M4) | Tampilan |
 | Client | `BoardRules` | Keadaan tiap level di papan dan alasan terkuncinya, sebagai fungsi murni |
 | Client | `WallBoard` | Papan besar di belakang pad |
 | Client | `WaitScreen`, `PlayButtons` | Layar tunggu saat berangkat; tombol "Play solo" dan "Party up again" |
 | Client | `PadSigns` | Papan kecil di tiap pad dan mahkota pemimpin, dari atribut |
-| Client | `Practice` | Ruang latihan lempar |
+| Client | `Practice` | Pojok lempar: tombol, garis lemparan, sorotan, papan petunjuk |
 
-Ruang latihan memakai `Aim` dan `Flight` yang sama dengan level. Saat D-09 dikerjakan, dua modul itu pindah ke `src/shared` lewat PR kecil. Jangan disalin.
+Dua modul di `src/sharedClient` dipakai Lobby dan Hospital. Jangan disalin:
+
+| Modul | Tanggung jawab |
+|---|---|
+| `ThrowRules` | Memilih sasaran dan menghitung lemparan, sebagai fungsi murni. Hospital memakainya untuk `Aim` dan `Flight` (A-03) |
+| `Outfits` | Daftar baju dan topi, dan memasangnya ke karakter dengan `Outfits.wear(character, suit, hat)` |
 
 `src/sharedServer`: `PlayerData` ([Data Pemain](Data-Pemain.md)), `Purchases` (M4), `Analytics` ([Analytics](Analytics.md)).
 
