@@ -11,6 +11,7 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 ## Permintaan untuk Alek
 
 - Dari D-03, untuk `src/hospital/server/init.server.luau`: panggil `PlayerData.start()` tepat setelah `Net.start("Hospital")`. Saat ronde selesai, panggil `PlayerData.recordResult(player, result)` untuk tiap pemain yang berhak. Balasannya `nil` berarti tidak tersimpan, dan pemain itu perlu diberi tahu. Cara pakainya di [Data Pemain §2](../03-Teknis/Data-Pemain.md#2-pintu-masuk).
+- Dari D-07, untuk A-08: saat pemain pulang ke Lobby, sertakan `TeleportData` yang sama seperti saat mereka datang ([Jaringan §8](../03-Teknis/Jaringan.md#8-teleport)). Lobby memakainya untuk sambutan, bintang yang terbang, dan tombol "Party up again".
 
 ## M0 Fondasi
 
@@ -63,12 +64,13 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 - **Coba:** akun baru hanya bisa memilih L01. Setelah 1 bintang, L02 terbuka.
 - **Hasil:** langkah Coba lolos dengan klik di Studio. Papan dicek di 667 × 375, 844 × 390, 1024 × 768, dan 1920 × 1080 dengan Text size sampai 140%, dan dengan 4 client: anggota melihat papan pemimpin dan tidak bisa memilih. Belum: ikon mesin baru dan kekacauan baru, karena datanya ada di data level Hospital dan ikonnya belum dibuat; gamepad asli dan HP sungguhan.
 
-### [ ] D-07 Teleport ke Hospital dan balik
+### [~] D-07 Teleport ke Hospital dan balik
 - **Tunggu:** D-05, D-06
 - **Wilayah:** `src/lobby/`
 - **Baca dulu:** [Jaringan](../03-Teknis/Jaringan.md)
 - **Kerjakan:** server pribadi per pesta, layar tunggu, coba ulang kalau gagal, dan sambutan saat kembali.
 - **Coba:** di experience uji yang sudah dipublikasikan: 2 akun sampai di server yang sama, lalu kembali.
+- **Hasil:** sisi Lobby selesai: satu server pribadi per pesta, layar tunggu, ulangan 1, 2, 4 detik, susulan untuk yang tertinggal, Play solo, main L01 tanpa simpan, dan sambutan saat pulang. Dicek dengan 4 client di Local Server yang digerakkan skrip (38 pemeriksaan) memakai teleport tiruan; `TeleportAsync` asli dipanggil di Studio dan gagalnya ditangani dengan rapi. **Belum: langkah Coba**, karena kedua place belum dipublikasikan dan ID-nya belum ada di `Assets.places`. Belum dibuat: gambar mesin baru di layar tunggu dan pesan "New version! One moment.".
 
 ### [ ] D-08 Lobby jadi cantik
 - **Tunggu:** D-04

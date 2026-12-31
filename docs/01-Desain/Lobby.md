@@ -108,7 +108,7 @@ Cara memanggil API ada di [Jaringan](../03-Teknis/Jaringan.md).
 | Kasus | Yang dilakukan game | Yang dilihat pemain |
 |---|---|---|
 | Panggilan teleport error | Ulang 3 kali dengan jeda 1, 2, 4 detik | "Ambulance won't start. Trying again..." |
-| Tiga kali gagal | Pad kembali ke `Choosing`, pesta tetap utuh | "Couldn't start. Try again?" + tombol Retry |
+| Tiga kali gagal | Pad kembali ke `Choosing`, pesta tetap utuh | "Couldn't start. Try again?" Tombol Start di panel pad dipakai untuk mencoba lagi |
 | Satu anggota gagal, yang lain berangkat | Kirim ulang dia ke server yang sama sekali lagi | "Catching up with your party..." |
 | Anggota itu gagal lagi | Dia kembali ke Lobby, ronde tetap jalan | "Your party started without you" |
 | Anggota keluar saat hitungan | Hitungan lanjut tanpa dia | Kursinya kosong |
@@ -116,7 +116,7 @@ Cara memanggil API ada di [Jaringan](../03-Teknis/Jaringan.md).
 | Data gagal dimuat terus | Boleh main L01 tanpa simpan setelah persetujuan pemain | "Progress won't be saved" |
 | Layar tunggu lebih dari 30 detik | Tampilkan tombol kembali | "Back to pad" |
 | `TeleportData` kosong atau palsu di Hospital | Hospital memakai `L01` | L01 dimulai |
-| Server dimatikan untuk pembaruan | Pad ditutup, orang dipindah ke server Lobby baru | "New version! One moment." |
+| Server dimatikan untuk pembaruan (belum dibuat) | Pad ditutup, orang dipindah ke server Lobby baru | "New version! One moment." |
 
 Hospital menunggu anggota yang terdaftar paling lama 15 detik setelah orang pertama datang, lalu mulai dengan yang ada. Orang yang tiba setelah itu dikirim kembali ke Lobby dengan pesan yang jelas.
 
