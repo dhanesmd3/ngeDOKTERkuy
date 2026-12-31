@@ -19,6 +19,7 @@ Daftar remote yang berlaku ada di `src/shared/Net.luau`. Halaman ini menjelaskan
 | Model pasien | `PatientId`, `Place`, `Step`, `StepsLeft`, `Trait`, `BusyWith`, `ArrestActive`. `Illness` dan `Potion` **baru diisi setelah `Checkup`** |
 | Model barang | `ItemId`, `Kind`, `Color` |
 | Model mesin | `MachineKey`, `MachineId`, `InUseBy`, `HelpedBy` |
+| Model pad di Lobby | `State`, `LevelId`, `LeaderId`, `Count`, `EndsAt` |
 | Karakter dokter | `DoctorId`, `BoostUntil`, `KnockedUntil`, `CalledUntil` |
 
 **Bilah yang berkurang** (Sabar, Tidur, waktu henti jantung) memakai tiga atribut: nilai, waktu nilai itu dicatat, dan kecepatan berkurang. Contoh `Patience`, `PatienceAt`, `PatienceRate`. Client menghitung sendiri:
@@ -57,7 +58,7 @@ Laju ditulis `isi ulang per detik / isi maksimum`.
 | `KickMember` | C→S | `userId` | Pemimpin, target anggota lain di pad yang sama | 1 / 2 |
 | `PlaySolo` | C→S | kosong | Tidak di pad, data termuat. Level dipilih server | 0,2 / 1 |
 | `Equip` | C→S | `slot`, `itemId` | Slot ada, barang dimiliki | 2 / 5 |
-| `PartyChanged` | S→C | `party?` | Dikirim ke anggota pad. Kosong = keluar | |
+| `PartyChanged` | S→C | `party?` | Dikirim ke anggota pad. Kosong = keluar. Isinya tipe `Party` di `PadPanel.luau`; anggota pertama adalah pemimpin | |
 
 Masuk pad tidak memakai remote. Server melihat posisi karakter.
 

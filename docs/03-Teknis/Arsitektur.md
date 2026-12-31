@@ -125,11 +125,13 @@ Pemilik: Dhanes.
 
 | Sisi | Modul | Tanggung jawab |
 |---|---|---|
-| Server | `Pads` | Keadaan pad, pemimpin, hitung mundur |
+| Server | `PartyRules` | Aturan satu pad sebagai fungsi murni: pemimpin, level, hitung mundur, siapa yang ditolak |
+| Server | `Pads` | Siapa berdiri di pad mana, permintaan dari panel, dan kiriman ke client |
 | Server | `Departure` | Teleport, ulangan, kegagalan |
 | Server | `Wardrobe` | Baju dan topi |
 | Server | `Shop` (M4) | Belanja Coins |
 | Client | `PadPanel`, `LevelBoard`, `WardrobeView`, `ShopView` (M4) | Tampilan |
+| Client | `PadSigns` | Papan kecil di tiap pad dan mahkota pemimpin, dari atribut |
 | Client | `Practice` | Ruang latihan lempar |
 
 Ruang latihan memakai `Aim` dan `Flight` yang sama dengan level. Saat D-09 dikerjakan, dua modul itu pindah ke `src/shared` lewat PR kecil. Jangan disalin.
