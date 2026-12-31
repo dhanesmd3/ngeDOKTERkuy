@@ -5,16 +5,195 @@
 
 export type Suit = { id: string, color: Color3, cap: Color3, pattern: "Plain" | "Stripe" | "Dots" | "Cross" }
 
-local WHITE = Color3.fromHex("#FFF4DC")
-local STEEL = Color3.fromHex("#C9DDE2")
-local GLASS = Color3.fromHex("#BFE6FF")
+type Piece = { shape: "Box" | "Rod" | "Egg", paint: string, at: Vector3, size: Vector3, turn: CFrame, to: Vector3? }
 
-local COVER = 0.14 -- the scrubs are this much bigger than the body part below
-local CAP_WIDTH = 1.3 -- times the head
-local COVERED = {
-	"UpperTorso", "LowerTorso", "LeftUpperArm", "RightUpperArm",
-	"LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg",
-	"Torso", "Left Leg", "Right Leg", -- R6
+-- "suit" and "cap" are the player's own two colors.
+local PAINT: { [string]: Color3 } = {
+	cream = Color3.fromHex("#FFF4DC"),
+	white = Color3.fromHex("#FFFFFF"),
+	steel = Color3.fromHex("#C9DDE2"),
+	glass = Color3.fromHex("#BFE6FF"),
+	ink = Color3.fromHex("#143B36"),
+	yellow = Color3.fromHex("#FFD23F"),
+}
+
+local v = Vector3.new
+
+-- Middle, size and turn in degrees.
+local function box(paint: string, at: Vector3, size: Vector3, turn: Vector3?): Piece
+	local angles = (turn or Vector3.zero) * math.rad(1)
+	return { shape = "Box", paint = paint, at = at, size = size, turn = CFrame.Angles(angles.X, angles.Y, angles.Z) }
+end
+
+-- A stretched ball.
+local function egg(paint: string, at: Vector3, size: Vector3, turn: Vector3?): Piece
+	local piece = box(paint, at, size, turn)
+	piece.shape = "Egg"
+	return piece
+end
+
+-- A cylinder from one point to another. Never let it point straight to -X.
+local function rod(paint: string, from: Vector3, to: Vector3, width: number): Piece
+	return { shape = "Rod", paint = paint, at = from, size = Vector3.one * width, turn = CFrame.identity, to = to }
+end
+
+-- The clothes, drawn on body parts of the sizes in BODY_SIZE and stretched to the real ones. Front is -Z, the
+-- wearer's right is +X. At most 60 parts for a whole outfit: 52 here and 8 for the hat with its pattern.
+-- A preview script reads the tables below as text: keep one piece per line.
+local BODY_SIZE: { [string]: Vector3 } = {
+	Chest = v(2, 1.6, 1),
+	Waist = v(2, 0.4, 1),
+	Sleeve = v(1, 1.17, 1),
+	Thigh = v(1, 1.22, 1),
+	Shin = v(1, 1.19, 1),
+	Shoe = v(1, 0.3, 1),
+}
+local BODY: { [string]: { Piece } } = {
+	Chest = {
+		box("suit", v(0, 0, 0), v(2.14, 1.74, 1.14)),
+		-- V-neck with the undershirt
+		box("white", v(0, 0.645, -0.57), v(0.66, 0.44, 0.08)),
+		box("cap", v(0.26, 0.52, -0.59), v(0.26, 0.7, 0.14), v(0, 0, -38)),
+		box("cap", v(-0.26, 0.52, -0.59), v(0.26, 0.7, 0.14), v(0, 0, 38)),
+		-- chest pocket with a pen and a heart
+		box("cap", v(-0.62, -0.02, -0.58), v(0.6, 0.52, 0.12)),
+		rod("yellow", v(-0.82, 0.1, -0.61), v(-0.82, 0.42, -0.61), 0.13),
+		rod("white", v(-0.655, 0.03, -0.62), v(-0.655, 0.03, -0.68), 0.22),
+		rod("white", v(-0.485, 0.03, -0.62), v(-0.485, 0.03, -0.68), 0.22),
+		box("white", v(-0.57, -0.045, -0.65), v(0.24, 0.24, 0.06), v(0, 0, 45)),
+		-- name badge on a lanyard
+		box("yellow", v(0, 0.16, -0.59), v(0.12, 0.3, 0.08)),
+		box("white", v(0, -0.12, -0.6), v(0.36, 0.44, 0.1)),
+		box("cap", v(0, -0.2, -0.62), v(0.24, 0.1, 0.1)),
+		-- lower pockets
+		box("cap", v(0.62, -0.6, -0.56), v(0.62, 0.36, 0.1)),
+		box("cap", v(-0.62, -0.6, -0.56), v(0.62, 0.36, 0.1)),
+		-- stethoscope around the neck
+		rod("ink", v(0.56, -0.05, -0.64), v(0.74, 0.88, -0.58), 0.14),
+		rod("ink", v(0.74, 0.88, -0.6), v(0.62, 0.88, 0.64), 0.14),
+		rod("ink", v(-0.64, 0.88, 0.62), v(0.64, 0.88, 0.62), 0.14),
+		rod("ink", v(-0.74, 0.88, -0.6), v(-0.62, 0.88, 0.64), 0.14),
+		rod("ink", v(-0.62, 0.36, -0.64), v(-0.74, 0.88, -0.58), 0.14),
+		rod("steel", v(0.55, -0.1, -0.58), v(0.55, -0.1, -0.74), 0.44),
+		-- back: collar, heart and tie strings
+		box("cap", v(0, 0.72, 0.57), v(1.1, 0.24, 0.12)),
+		rod("white", v(-0.14, 0.2, 0.56), v(-0.14, 0.2, 0.62), 0.36),
+		rod("white", v(0.14, 0.2, 0.56), v(0.14, 0.2, 0.62), 0.36),
+		box("white", v(0, 0.08, 0.59), v(0.392, 0.392, 0.06), v(0, 0, 45)),
+		box("cap", v(-0.13, -0.56, 0.59), v(0.12, 0.46, 0.08), v(0, 0, -24)),
+		box("cap", v(0.13, -0.56, 0.59), v(0.12, 0.46, 0.08), v(0, 0, 24)),
+	},
+	Waist = {
+		box("suit", v(0, 0, 0), v(2.18, 0.56, 1.18)),
+		box("cap", v(0, -0.2, 0), v(2.24, 0.18, 1.24)),
+		-- drawstring bow
+		rod("cream", v(0, 0.02, -0.62), v(0.26, 0.12, -0.62), 0.13),
+		rod("cream", v(0, 0.02, -0.62), v(-0.24, 0.12, -0.62), 0.13),
+		rod("cream", v(0, 0.02, -0.63), v(0.13, -0.26, -0.67), 0.1),
+		rod("cream", v(0, 0.02, -0.63), v(-0.13, -0.26, -0.67), 0.1),
+	},
+	Sleeve = {
+		box("suit", v(0, 0, 0), v(1.08, 1.28, 1.08)),
+		box("cap", v(0, -0.53, 0), v(1.2, 0.2, 1.2)),
+	},
+	-- Dark cloth around the leg and a lighter panel in front and back: that leaves a dark stripe on the side and a
+	-- dark seam between the legs, which would otherwise look like a skirt.
+	Thigh = {
+		box("cap", v(0, 0, 0), v(1.05, 1.32, 1.06)),
+		box("suit", v(0, 0, 0), v(0.86, 1.34, 1.16)),
+	},
+	Shin = {
+		box("cap", v(0, 0.05, 0), v(1.05, 1.2, 1.06)),
+		box("suit", v(0, 0.05, 0), v(0.86, 1.2, 1.16)),
+		box("suit", v(0, -0.42, 0), v(1.08, 0.22, 1.26)),
+	},
+	-- clogs with a white round toe
+	Shoe = {
+		box("cap", v(0, 0.045, 0.03), v(1.09, 0.39, 1.14)),
+		rod("white", v(0, -0.06, -0.38), v(0, 0.21, -0.38), 1.02),
+		rod("cap", v(0, -0.15, -0.36), v(0, -0.02, -0.36), 1.12),
+	},
+}
+
+-- Where the clothes go: middle and height as a share of the body part. R15 has a part for each piece of clothing;
+-- on R6 the long parts carry two or three of them, so nothing is left out.
+type Fit = { limb: string, cloth: string, middle: number, height: number }
+local function fit(limb: string, cloth: string, middle: number, height: number): Fit
+	return { limb = limb, cloth = cloth, middle = middle, height = height }
+end
+local FITS: { Fit } = {
+	fit("UpperTorso", "Chest", 0, 1),
+	fit("LowerTorso", "Waist", 0, 1),
+	fit("LeftUpperArm", "Sleeve", 0, 1),
+	fit("RightUpperArm", "Sleeve", 0, 1),
+	fit("LeftUpperLeg", "Thigh", 0, 1),
+	fit("RightUpperLeg", "Thigh", 0, 1),
+	fit("LeftLowerLeg", "Shin", 0, 1),
+	fit("RightLowerLeg", "Shin", 0, 1),
+	fit("LeftFoot", "Shoe", 0, 1),
+	fit("RightFoot", "Shoe", 0, 1),
+	-- R6
+	fit("Torso", "Chest", 0.1, 0.8),
+	fit("Torso", "Waist", -0.4, 0.2),
+	fit("Left Arm", "Sleeve", 0.2, 0.585),
+	fit("Right Arm", "Sleeve", 0.2, 0.585),
+	fit("Left Leg", "Thigh", 0.195, 0.61),
+	fit("Right Leg", "Thigh", 0.195, 0.61),
+	fit("Left Leg", "Shin", -0.1, 0.595),
+	fit("Right Leg", "Shin", -0.1, 0.595),
+	fit("Left Leg", "Shoe", -0.425, 0.15),
+	fit("Right Leg", "Shoe", -0.425, 0.15),
+}
+
+-- Many avatars have a tall foot that is mostly ankle: the clog stays low and at the bottom.
+local SHOE_STRETCH = 1.5
+
+-- Hats, drawn on a head 1.2 wide. y = 0 is the top of the head, the face starts at -0.3.
+local HEAD_WIDTH = 1.2
+local HATS: { [string]: { Piece } } = {
+	ScrubCap = {
+		rod("suit", v(0, -0.29, 0), v(0, 0, 0), 1.68),
+		-- knot and tails
+		box("suit", v(0, -0.14, 0.86), v(0.28, 0.24, 0.16)),
+		box("suit", v(0.13, -0.42, 0.86), v(0.17, 0.5, 0.08), v(-8, 0, 18)),
+		box("suit", v(-0.13, -0.42, 0.86), v(0.17, 0.5, 0.08), v(-8, 0, -18)),
+	},
+	HeadMirror = {
+		rod("white", v(0, -0.29, 0), v(0, -0.05, 0), 1.68),
+		box("ink", v(0, 0, -0.84), v(0.24, 0.3, 0.16)),
+		rod("steel", v(0, 0.14, -0.88), v(0, 0.17, -0.98), 0.82),
+		rod("glass", v(0, 0.14, -0.88), v(0, 0.178, -1.01), 0.6),
+	},
+	TallCap = {
+		rod("white", v(0, -0.29, 0), v(0, 0.04, 0), 1.68),
+		-- three crossed slabs make the pleats
+		box("cap", v(0, 0.45, 0), v(1.53, 1, 0.56)),
+		box("cap", v(0, 0.45, 0), v(1.53, 1, 0.56), v(0, 60, 0)),
+		box("cap", v(0, 0.45, 0), v(1.53, 1, 0.56), v(0, 120, 0)),
+	},
+}
+-- The round top of each hat.
+local DOMES: { [string]: Piece } = {
+	ScrubCap = egg("cap", v(0, 0, 0), v(1.62, 0.88, 1.62)),
+	HeadMirror = egg("cap", v(0, 0, 0), v(1.62, 0.88, 1.62)),
+	TallCap = egg("cap", v(0, 1, 0), v(1.98, 0.95, 1.98)),
+}
+-- Drawn on a ball 1 wide and stretched to the dome.
+local PATTERNS: { [string]: { Piece } } = {
+	Plain = {
+	},
+	Stripe = {
+		egg("cream", v(0, 0, 0), v(0.52, 1.13, 1.05)),
+	},
+	Dots = {
+		egg("cream", v(0, 0.43, 0.25), v(0.32, 0.16, 0.32), v(17, 0, 0)),
+		egg("cream", v(0.2165, 0.43, -0.125), v(0.32, 0.16, 0.32), v(-8.5, 0, -15)),
+		egg("cream", v(-0.2165, 0.43, -0.125), v(0.32, 0.16, 0.32), v(-8.5, 0, 15)),
+	},
+	Cross = {
+		egg("cream", v(0, 0, 0), v(0.42, 1.13, 1.05), v(0, 45, 0)),
+		egg("cream", v(0, 0, 0), v(0.42, 1.13, 1.05), v(0, -45, 0)),
+	},
 }
 
 local Outfits = {}
@@ -49,57 +228,62 @@ function Outfits.default(userId: number): { Suit: string, Hat: string }
 	return { Suit = Outfits.suits[userId % #Outfits.suits + 1].id, Hat = Outfits.hats[1] }
 end
 
-local function attach(outfit: Model, to: BasePart, offset: CFrame, size: Vector3, color: Color3, shape: Enum.PartType?)
+-- Puts one piece on a body part. `origin` is the piece's zero point in that part, `scale` stretches the drawing.
+local function attach(outfit: Model, to: BasePart, piece: Piece, origin: Vector3, scale: Vector3, suit: Suit)
+	local at = piece.at * scale
+	local turn = piece.turn
+	local size: Vector3
+	if piece.to then
+		local way = piece.to * scale - at
+		local width = piece.size.X * math.min(scale.X, scale.Y, scale.Z)
+		size = Vector3.new(way.Magnitude, width, width)
+		at += way / 2
+		turn = CFrame.fromRotationBetweenVectors(Vector3.xAxis, way.Unit)
+	else
+		size = piece.size
+			* Vector3.new(
+				(turn.XVector * scale).Magnitude,
+				(turn.YVector * scale).Magnitude,
+				(turn.ZVector * scale).Magnitude
+			)
+	end
 	local part = Instance.new("Part")
 	part.Name = to.Name
-	part.Shape = shape or Enum.PartType.Block
+	part.Shape = if piece.shape == "Rod" then Enum.PartType.Cylinder else Enum.PartType.Block
 	part.Size = size
-	part.Color = color
+	part.Color = if piece.paint == "suit"
+		then suit.color
+		elseif piece.paint == "cap" then suit.cap
+		else PAINT[piece.paint]
 	part.Material = Enum.Material.SmoothPlastic
 	part.CanCollide, part.CanTouch, part.CanQuery = false, false, false
 	part.Massless = true
 	part.CastShadow = false
+	if piece.shape == "Egg" then
+		local mesh = Instance.new("SpecialMesh")
+		mesh.MeshType = Enum.MeshType.Sphere
+		mesh.Parent = part
+	end
 	local weld = Instance.new("Weld")
 	weld.Part0, weld.Part1 = to, part
-	weld.C0 = offset
+	weld.C0 = turn + (origin + at)
 	weld.Parent = part
 	part.Parent = outfit
 end
 
 local function addHat(outfit: Model, head: BasePart, suit: Suit, hat: string)
 	local socket = head:FindFirstChild("HatAttachment") :: Attachment?
-	local top = if socket then socket.Position.Y else head.Size.Y / 2
-	local width = math.max(head.Size.X, head.Size.Z) * CAP_WIDTH
-	-- A cylinder lies along X, so it is turned upright. `y` is the bottom.
-	local function disc(y: number, height: number, across: number, color: Color3, x: number?, z: number?)
-		local at = CFrame.new(x or 0, top + y + height / 2, z or 0) * CFrame.Angles(0, 0, math.rad(90))
-		attach(outfit, head, at, Vector3.new(height, across, across), color, Enum.PartType.Cylinder)
+	local top = Vector3.new(0, if socket then socket.Position.Y else head.Size.Y / 2, 0)
+	-- An R6 head is a part 2 wide that only shows a mesh of 1.25.
+	local width = math.max(head.Size.Z, math.min(head.Size.X, head.Size.Z * 1.25))
+	local scale = Vector3.one * (width / HEAD_WIDTH)
+	local dome = DOMES[hat]
+	attach(outfit, head, dome, top, scale, suit)
+	for _, piece in HATS[hat] do
+		attach(outfit, head, piece, top, scale, suit)
 	end
-
-	local height = if hat == "TallCap" then 1.5 else 0.6
-	disc(-0.25, 0.3, width * 1.04, WHITE)
-	disc(-0.05, height, width, suit.cap)
-	if hat == "TallCap" then
-		disc(height - 0.15, 0.3, width * 1.15, suit.cap)
-	elseif hat == "HeadMirror" then
-		local front = CFrame.new(0, top + 0.25, -width / 2 - 0.12) * CFrame.Angles(0, math.rad(90), 0)
-		attach(outfit, head, front, Vector3.new(0.12, 0.85, 0.85), STEEL, Enum.PartType.Cylinder)
-		attach(outfit, head, front * CFrame.new(0.04, 0, 0), Vector3.new(0.14, 0.6, 0.6), GLASS, Enum.PartType.Cylinder)
-	end
-
-	local roof = height - 0.03 + (if hat == "TallCap" then 0.15 else 0)
-	local bar = CFrame.new(0, top + roof, 0)
-	local barSize = Vector3.new(width * 0.2, 0.1, width * 0.9)
-	if suit.pattern == "Stripe" then
-		attach(outfit, head, bar, barSize, WHITE)
-	elseif suit.pattern == "Cross" then
-		attach(outfit, head, bar * CFrame.Angles(0, math.rad(45), 0), barSize, WHITE)
-		attach(outfit, head, bar * CFrame.Angles(0, math.rad(-45), 0), barSize, WHITE)
-	elseif suit.pattern == "Dots" then
-		for index = 0, 2 do
-			local turn = math.rad(index * 120)
-			disc(roof - 0.05, 0.1, width * 0.28, WHITE, math.sin(turn) * width * 0.26, math.cos(turn) * width * 0.26)
-		end
+	for _, piece in PATTERNS[suit.pattern] do
+		attach(outfit, head, piece, top + dome.at * scale, dome.size * scale, suit)
 	end
 end
 
@@ -114,19 +298,19 @@ function Outfits.wear(character: Model, suitId: string, hat: string)
 	local outfit = Instance.new("Model")
 	outfit.Name = "DoctorOutfit"
 
-	for _, name in COVERED do
-		local limb = character:FindFirstChild(name)
+	for _, place in FITS do
+		local limb = character:FindFirstChild(place.limb)
 		if limb and limb:IsA("BasePart") then
-			attach(outfit, limb, CFrame.new(), limb.Size + Vector3.one * COVER, suit.color)
+			local origin = Vector3.new(0, limb.Size.Y * place.middle, 0)
+			local scale = limb.Size * Vector3.new(1, place.height, 1) / BODY_SIZE[place.cloth]
+			if place.cloth == "Shoe" and scale.Y > SHOE_STRETCH then
+				origin -= Vector3.new(0, (scale.Y - SHOE_STRETCH) * BODY_SIZE.Shoe.Y / 2, 0)
+				scale = Vector3.new(scale.X, SHOE_STRETCH, scale.Z)
+			end
+			for _, piece in BODY[place.cloth] do
+				attach(outfit, limb, piece, origin, scale, suit)
+			end
 		end
-	end
-	local chest = (character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")) :: BasePart?
-	if chest then
-		local front = -(chest.Size.Z + COVER) / 2
-		local size = chest.Size
-		attach(outfit, chest, CFrame.new(0, size.Y / 2 - 0.12, front), Vector3.new(size.X * 0.5, 0.25, 0.1), WHITE)
-		attach(outfit, chest, CFrame.new(-size.X / 4, size.Y * 0.08, front), Vector3.new(0.5, 0.5, 0.1), WHITE)
-		attach(outfit, chest, CFrame.new(-size.X / 4, size.Y * 0.08 + 0.2, front), Vector3.new(0.5, 0.1, 0.14), suit.cap)
 	end
 	local head = character:FindFirstChild("Head")
 	if head and head:IsA("BasePart") then
