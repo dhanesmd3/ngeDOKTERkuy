@@ -29,7 +29,7 @@ flowchart LR
 | `assets/maps` | `ServerStorage.Maps` (Hospital) | Hanya map level yang dipakai yang disalin ke Workspace |
 | `tests` | `ServerScriptService.Tests` | Jalan saat Play di Studio saja |
 
-`DevFloor` di kedua project adalah lantai sementara supaya Play tidak membuat pemain jatuh. Hapus saat map asli sudah dimuat (A-06 dan D-04). Lobby menambahkan `assets/maps/Lobby.rbxm` ke `lobby.project.json` di D-04.
+`DevFloor` di `hospital.project.json` adalah lantai sementara supaya Play tidak membuat pemain jatuh. Hapus saat map asli sudah dimuat (A-06). Lobby memuat `assets/maps/Lobby.rbxm` sebagai `Workspace.Lobby`.
 
 ### Rojo: apa yang milik git, apa yang milik Studio
 
