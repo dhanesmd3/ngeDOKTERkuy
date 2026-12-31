@@ -4,6 +4,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 
 local UI = ReplicatedStorage.SharedClient.UI
 local BoardRules = require(script.Parent.BoardRules)
@@ -17,9 +18,17 @@ local Text = require(UI.Text)
 local PIXELS_PER_STUD = 30
 local STAR_SIZE = 30
 
+local FLY_SECONDS = 0.8
+
+Text.register({
+	["board.loading"] = "Loading...",
+	["board.saving"] = "Saving...",
+})
+
 local WallBoard = {}
 
 local newest: LevelCatalog.StarsByLevel = {}
+local waitingFor: Text.Content? = "board.loading" -- shown instead of numbers that may be old
 local drawers: { () -> () } = {}
 
 local function surface(part: BasePart): SurfaceGui
@@ -82,7 +91,7 @@ function WallBoard.start()
 				header.TextColor3 = Style.color.paper -- dark blue panel
 			end
 			table.insert(drawers, function()
-				Text.set(header, LevelBoard.chapterName(newest, chapter.id))
+				Text.set(header, waitingFor or LevelBoard.chapterName(newest, chapter.id))
 			end)
 		end
 		for _, level in LevelCatalog.levels do
@@ -92,9 +101,52 @@ function WallBoard.start()
 	end)
 end
 
+-- Back from a level: the board waits for the saved result.
+function WallBoard.showSaving()
+	waitingFor = "board.saving"
+	redraw()
+end
+
 function WallBoard.update(stars: LevelCatalog.StarsByLevel)
+	waitingFor = nil
 	newest = stars
 	redraw()
+end
+
+-- Stars of the level the player just came back from fly to the board. The next level opens when they land.
+function WallBoard.celebrate(stars: LevelCatalog.StarsByLevel, levelId: string)
+	local count = stars[levelId] or 0
+	local level = LevelCatalog.get(levelId)
+	local character = Players.LocalPlayer.Character
+	local head = character and character:FindFirstChild("Head") :: BasePart?
+	if count == 0 or not level or not head then
+		return
+	end
+	local before = table.clone(stars)
+	before[levelId] = 0
+	WallBoard.update(before)
+	local tile = workspace.Lobby.LevelBoard[`Chapter{level.chapter}`][levelId] :: BasePart
+	for index = 1, count do
+		local carrier = Instance.new("Part")
+		carrier.Anchored, carrier.CanCollide, carrier.CanQuery, carrier.CanTouch = true, false, false, false
+		carrier.Transparency = 1
+		carrier.Size = Vector3.one
+		carrier.Position = head.Position + Vector3.new(0, 3, 0)
+		local gui = Instance.new("BillboardGui")
+		gui.Size = UDim2.fromScale(3, 3)
+		gui.Adornee = carrier
+		Icon.new(gui, "star", 0, Style.color.primary).root.Size = UDim2.fromScale(1, 1)
+		gui.Parent = carrier
+		carrier.Parent = workspace
+		local info = TweenInfo.new(FLY_SECONDS, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+		TweenService:Create(carrier, info, { Position = tile.Position }):Play()
+		task.delay(FLY_SECONDS, function()
+			carrier:Destroy()
+			before[levelId] = index
+			WallBoard.update(if index == count then stars else before)
+		end)
+		task.wait(FLY_SECONDS / 2)
+	end
 end
 
 return WallBoard

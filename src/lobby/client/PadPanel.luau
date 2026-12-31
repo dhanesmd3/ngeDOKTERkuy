@@ -64,7 +64,7 @@ Text.register({
 	["party.idle.moved"] = "You were moved off the pad",
 	["party.wait_data"] = "Wait a moment, someone is still loading",
 	["party.start_failed"] = "Couldn't start. Try again?",
-	["party.not_open"] = "The Hospital is not open yet. Your party stays together!",
+	["party.not_open"] = "The Hospital is not open yet",
 })
 
 local WIDTH = 760
