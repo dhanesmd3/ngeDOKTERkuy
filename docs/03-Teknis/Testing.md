@@ -19,6 +19,7 @@ Berkas di `tests/`:
 | `UISpec.luau` | Ukuran layar, teks, dan bilah di kit UI |
 | `ProfileSpec.luau` | Hadiah ronde, migrasi, dan tanda terima di `ProfileRules` |
 | `PartySpec.luau` | Aturan pad pesta di `PartyRules`. Hanya jalan di Lobby |
+| `BoardSpec.luau` | Keadaan level di `BoardRules`, dicocokkan dengan `LevelCatalog`. Hanya jalan di Lobby |
 | `Run.server.luau` | Menjalankan semua spec saat Play. Diam di server asli |
 
 Tekan Play. Output harus memuat `[Tests] … checks passed`. Baris merah dengan pesan = gagal.
