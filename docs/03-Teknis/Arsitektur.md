@@ -131,6 +131,8 @@ Pemilik: Dhanes.
 | Server | `Wardrobe` | Baju dan topi |
 | Server | `Shop` (M4) | Belanja Coins |
 | Client | `PadPanel`, `LevelBoard`, `WardrobeView`, `ShopView` (M4) | Tampilan |
+| Client | `BoardRules` | Keadaan tiap level di papan dan alasan terkuncinya, sebagai fungsi murni |
+| Client | `WallBoard` | Papan besar di belakang pad |
 | Client | `PadSigns` | Papan kecil di tiap pad dan mahkota pemimpin, dari atribut |
 | Client | `Practice` | Ruang latihan lempar |
 

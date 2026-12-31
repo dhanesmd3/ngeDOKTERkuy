@@ -54,13 +54,14 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 - **Wilayah:** `src/lobby/`
 - **Kerjakan:** masuk/keluar pad, pemimpin, hitung mundur, batal kalau pemimpin pergi, maksimal 4.
 - **Coba:** Local Server 4 pemain: gabung, keluar di tengah hitungan, pemimpin keluar.
-- **Hasil:** semua aturan di [Lobby §3](../01-Desain/Lobby.md#3-pad-pesta) jalan. Dicek dengan 4 client di Local Server yang digerakkan skrip (29 pemeriksaan, termasuk data ngawur ke remote) dan tampilan 667 × 375. Belum: "Friends only" dengan dua akun yang benar-benar berteman, dan dicoba tangan manusia. Saat hitungan habis, pesta kembali ke pad dengan pesan "The Hospital is not open yet" sampai D-07. Tombol Play solo dan main tanpa simpan ikut D-07.
+- **Hasil:** semua aturan di [Lobby §3](../01-Desain/Lobby.md#3-pad-pesta) jalan. Dicek dengan 4 client di Local Server yang digerakkan skrip (29 pemeriksaan, termasuk data ngawur ke remote) dan tampilan 667 × 375. Belum: "Friends only" dengan dua akun yang benar-benar berteman, dan dicoba tangan manusia. Saat hitungan habis, pesta kembali ke pad dengan pesan "The Hospital is not open yet" sampai D-07. Tombol Play solo dan main tanpa simpan ikut D-07. Di HP kecil panel masih menutupi badan karakter.
 
-### [ ] D-06 Papan level
+### [~] D-06 Papan level
 - **Tunggu:** D-02, D-03, D-04
 - **Wilayah:** `src/lobby/`
 - **Kerjakan:** 15 level per bab dengan bintang, kunci, dan syarat bintang dari `LevelCatalog`. Hanya pemimpin yang memilih.
 - **Coba:** akun baru hanya bisa memilih L01. Setelah 1 bintang, L02 terbuka.
+- **Hasil:** langkah Coba lolos dengan klik di Studio. Papan dicek di 667 × 375, 844 × 390, 1024 × 768, dan 1920 × 1080 dengan Text size sampai 140%, dan dengan 4 client: anggota melihat papan pemimpin dan tidak bisa memilih. Belum: ikon mesin baru dan kekacauan baru, karena datanya ada di data level Hospital dan ikonnya belum dibuat; gamepad asli dan HP sungguhan.
 
 ### [ ] D-07 Teleport ke Hospital dan balik
 - **Tunggu:** D-05, D-06

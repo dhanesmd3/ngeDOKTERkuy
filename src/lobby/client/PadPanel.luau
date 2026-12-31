@@ -38,6 +38,7 @@ Text.register({
 	["party.starting"] = "Starting in {Seconds:int}",
 	["party.leaving"] = "Here we go!",
 	["party.start"] = "Start",
+	["party.levels"] = "Levels",
 	["party.cancel"] = "Cancel",
 	["party.leave"] = "Leave",
 	["party.ready"] = "Ready",
@@ -76,6 +77,7 @@ local PadPanel = {}
 type View = { gui: ScreenGui, update: (party: Party) -> () }
 
 local view: View? = nil
+local openLevels: () -> () = function() end
 
 local function send(name: string, payload: { [string]: any }?)
 	Net.get(name):FireServer(payload or {})
@@ -159,7 +161,8 @@ local function newSeat(parent: Instance, order: number): Seat
 	Scale.watch(card.root, function(scale)
 		-- Two lines of text need more room when Text size is 140%.
 		local lines = (Scale.textSize("Body", scale) + Scale.textSize("Small", scale)) * 1.1 + 16
-		card.root.Size = UDim2.new(1 / TeleportContract.maxParty, -6, 0, math.ceil(math.max(SEAT_HEIGHT, lines, Scale.atLeast(Style.minTouch, scale) + 8)))
+		local height = math.ceil(math.max(SEAT_HEIGHT, lines, Scale.atLeast(Style.minTouch, scale) + 8))
+		card.root.Size = UDim2.new(1 / TeleportContract.maxParty, -6, 0, height)
 		place()
 	end)
 
@@ -209,8 +212,8 @@ local function build(): View
 	Style.list(panel.face, Enum.FillDirection.Vertical, Style.space.s)
 
 	local header = row(panel.face, 1)
-	local title = Text.new(header, { raw = "" }, "Title", {
-		Size = UDim2.fromScale(0.6, 0),
+	local title = Text.new(header, { raw = "" }, "Number", { -- "Title" cuts long names at Text size 140%
+		Size = UDim2.fromScale(0.68, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
@@ -218,7 +221,7 @@ local function build(): View
 	local status = Text.new(header, { raw = "" }, "Body", {
 		AnchorPoint = Vector2.new(1, 0.5),
 		Position = UDim2.fromScale(1, 0.5),
-		Size = UDim2.fromScale(0.4, 0),
+		Size = UDim2.fromScale(0.32, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		TextWrapped = true,
@@ -253,6 +256,9 @@ local function build(): View
 	end
 	local leave = button(1, "Secondary", "party.leave", function()
 		send("LeaveParty")
+	end)
+	local pickLevel = button(2, "Secondary", "party.levels", function()
+		openLevels()
 	end)
 	local friendsOnly = button(3, "Secondary", "party.friends_off", function()
 		send("SetFriendsOnly", { enabled = not party.friendsOnly })
@@ -320,6 +326,7 @@ local function build(): View
 				seat.set(member, index == 1, leads and index > 1 and member ~= nil and party.state ~= "Teleporting")
 			end
 			leave.root.Visible = choosing or counting
+			pickLevel.root.Visible = choosing
 			friendsOnly.root.Visible = leads and choosing
 			friendsOnly.setContent(if party.friendsOnly then "party.friends_on" else "party.friends_off")
 			intern.root.Visible = leads and choosing and #party.members == 1
@@ -335,6 +342,11 @@ local function build(): View
 			start.setEnabled(everyoneLoaded)
 		end,
 	}
+end
+
+-- `onLevels` opens the level board.
+function PadPanel.start(onLevels: () -> ())
+	openLevels = onLevels
 end
 
 -- nil = not on a pad.
