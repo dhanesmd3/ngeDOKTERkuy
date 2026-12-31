@@ -5,13 +5,18 @@ if not game:GetService("RunService"):IsStudio() then
 end
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+
 local Shared = ReplicatedStorage.Shared
 local UI = ReplicatedStorage.SharedClient.UI
 
-local passed = require(script.Parent.SharedSpec)(
+local passed = 0
+passed += require(script.Parent.SharedSpec)(
 	require(Shared.LevelCatalog),
 	require(Shared.TeleportContract),
 	require(Shared.Tuning)
-) + require(script.Parent.UISpec)(require(UI.Scale), require(UI.Text), require(UI.Meter))
+)
+passed += require(script.Parent.UISpec)(require(UI.Scale), require(UI.Text), require(UI.Meter))
+passed += require(script.Parent.ProfileSpec)(require(ServerScriptService.SharedServer.ProfileRules))
 
 print(`[Tests] {passed} checks passed`)
