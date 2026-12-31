@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
+local Departure = require(script.Parent.Departure)
 local LevelCatalog = require(ReplicatedStorage.Shared.LevelCatalog)
 local Net = require(ReplicatedStorage.Shared.Net)
 local PartyRules = require(script.Parent.PartyRules)
@@ -13,9 +14,6 @@ local PlayerData = require(ServerScriptService.SharedServer.PlayerData)
 local TeleportContract = require(ReplicatedStorage.Shared.TeleportContract)
 local Tuning = require(ReplicatedStorage.Shared.Tuning)
 local Types = require(ReplicatedStorage.Shared.Types)
-
--- Sends the party away. Returns nil when they are gone, or a text key when they are still here.
-export type Depart = (players: { Player }, data: Types.TeleportData) -> string?
 
 type Pad = {
 	model: Model,
@@ -172,6 +170,9 @@ local function tryJoin(player: Player, pad: Pad)
 end
 
 local function watchPlayer(player: Player)
+	if Departure.isAway(player) and not padOf[player] then
+		return -- playing solo, already leaving
+	end
 	local root = rootOf(player)
 	local current = padOf[player]
 	if current then
@@ -197,7 +198,7 @@ local function watchPlayer(player: Player)
 	end
 end
 
-local function send(pad: Pad, depart: Depart)
+local function send(pad: Pad)
 	publish(pad)
 	local party = pad.party
 	local players: { Player } = {}
@@ -211,7 +212,7 @@ local function send(pad: Pad, depart: Depart)
 	end
 	local data = TeleportContract.build(party.levelId :: Types.LevelId, ids[1], ids, PartyRules.hasIntern(party))
 	task.spawn(function()
-		local ok, problem = pcall(depart, players, data)
+		local ok, problem = pcall(Departure.send, players, data)
 		if not ok then
 			warn(`[Pads] {problem}`)
 			problem = "party.start_failed"
@@ -228,7 +229,7 @@ local function send(pad: Pad, depart: Depart)
 	end)
 end
 
-local function stepPad(pad: Pad, depart: Depart)
+local function stepPad(pad: Pad)
 	local party = pad.party
 	local changed = false
 	for _, member in party.members do
@@ -248,7 +249,7 @@ local function stepPad(pad: Pad, depart: Depart)
 
 	local event = PartyRules.step(party, clock())
 	if event == "Depart" then
-		send(pad, depart)
+		send(pad)
 	elseif event then
 		local leader = Players:GetPlayerByUserId(PartyRules.leader(party) :: number)
 		if leader and event == "Warn" then
@@ -271,8 +272,30 @@ local function onRequest(name: string, rule: (party: PartyRules.Party, userId: n
 	end)
 end
 
+function Pads.isOnPad(player: Player): boolean
+	return padOf[player] ~= nil
+end
+
+-- Puts these players together on an empty pad; the first one leads. False when every pad is taken.
+function Pads.gather(players: { Player }): boolean
+	for _, pad in pads do
+		if pad.party.state == "Empty" then
+			for index, player in players do
+				local character = player.Character
+				if character and rootOf(player) then
+					local seat = (pad.model :: any)[`Seat{index}`] :: BasePart
+					character:PivotTo(CFrame.new(seat.Position + Vector3.new(0, 3, 0)))
+					tryJoin(player, pad)
+				end
+			end
+			return true
+		end
+	end
+	return false
+end
+
 -- Once per server, after Net.start and PlayerData.start.
-function Pads.start(depart: Depart)
+function Pads.start()
 	local folder = workspace.Lobby.Pads
 	for index = 1, #folder:GetChildren() do
 		local model = folder[`Pad{index}`] :: Model
@@ -319,7 +342,9 @@ function Pads.start(depart: Depart)
 	end)
 	Net.onServer("LeaveParty", function(player)
 		local pad = padOf[player]
-		if pad and pad.party.state ~= "Teleporting" then
+		if Departure.isAway(player) then
+			Departure.giveUp(player) -- "Back to pad" on the waiting screen
+		elseif pad and pad.party.state ~= "Teleporting" then
 			leave(player, pad)
 			moveOff(player, pad)
 		end
@@ -348,7 +373,7 @@ function Pads.start(depart: Depart)
 				watchPlayer(player)
 			end
 			for _, pad in pads do
-				stepPad(pad, depart)
+				stepPad(pad)
 			end
 			task.wait(STEP_SECONDS)
 		end
