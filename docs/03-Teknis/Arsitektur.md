@@ -140,6 +140,7 @@ Pemilik: Dhanes.
 | Client | `WaitScreen`, `PlayButtons` | Layar tunggu saat berangkat; tombol "Play solo" dan "Party up again" |
 | Client | `PadSigns` | Papan kecil di tiap pad dan mahkota pemimpin, dari atribut |
 | Client | `Practice` | Pojok lempar: tombol, garis lemparan, sorotan, papan petunjuk |
+| Client | `Scenery` | Suasana halaman: tulisan papan nama, baling-baling, lampu ambulans, ranjang trampolin. Dibaca dari atribut Part di `Lobby.rbxm` |
 
 Dua modul di `src/sharedClient` dipakai Lobby dan Hospital. Jangan disalin:
 
