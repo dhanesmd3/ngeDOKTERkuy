@@ -2,7 +2,7 @@
 
 Pemilik: Dhanes (`src/sharedServer/PlayerData.luau`, tugas D-03). Dipakai di Lobby dan Hospital. Tipe resminya `PlayerProfile` di `src/shared/Types.luau`.
 
-> **Keputusan yang menunggu persetujuan.** Rekomendasi: [ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) 1.0.3, lisensi Apache-2.0, commit terakhir Juli 2025. **Belum dipasang.** Dhanes dan Alek mengesahkannya di D-01/A-01 lewat [ADR-0009](../07-Keputusan/ADR-0009.md). Semua akses dibungkus `PlayerData`, jadi menggantinya hanya mengubah satu berkas.
+Penyimpanannya memakai [ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) 1.0.3 (Apache-2.0), disahkan lewat [ADR-0009](../07-Keputusan/ADR-0009.md). Salinannya di `src/sharedServer/Vendor/ProfileStore.luau`, sama persis dengan commit `45c9847`, dan **tidak diedit**. Semua akses dibungkus `PlayerData`, jadi menggantinya hanya mengubah satu berkas.
 
 ## 1. Skema versi 1
 
@@ -21,6 +21,7 @@ Pemilik: Dhanes (`src/sharedServer/PlayerData.luau`, tugas D-03). Dipakai di Lob
 | `purchaseHistory` | `{}` | `PurchaseId` → `os.time()` |
 | `settings` | `{}` | Suara, goyangan kamera, kilat |
 | `seen` | `{}` | Tutorial dan pesan sekali tampil |
+| `saveMark` | 0 | Nomor `commit` terakhir. Hanya dipakai `PlayerData` untuk mengenali simpanan yang sudah sampai. Tidak ada di `Types` dan tidak dikirim ke pemain |
 
 **Tidak disimpan:** level terbuka (dihitung `LevelCatalog.isUnlocked`), total bintang, slot skill (dihitung dari bintang), kepemilikan pass, dan status langganan. Semua ini dihitung atau ditanya ulang, jadi tidak bisa basi. Tidak ada XP atau level akun.
 
@@ -38,14 +39,16 @@ PlayerData.waitFor(player, timeout): boolean      -- true once loaded
 PlayerData.read(player): Types.PlayerProfile?     -- treat as read-only
 PlayerData.getProgress(player): { [string]: number }  -- levelId -> stars
 PlayerData.canPlay(player, levelId): boolean      -- LevelCatalog.canPlay
-PlayerData.recordResult(player, result)           -- stars, best round coins, plays, Coins
+PlayerData.recordResult(player, result): Reward?  -- stars, best round coins, plays, Coins. nil = nothing saved
 PlayerData.update(player, fn): boolean            -- change memory, saved by auto-save
 PlayerData.commit(player, fn): boolean            -- change and confirm it reached the DataStore
+PlayerData.beginTeleport(player): boolean         -- freeze and save. false = do not teleport
+PlayerData.cancelTeleport(player)                 -- the teleport failed
 ```
 
-`fn` menerima tabel data dan tidak boleh yield. Setelah tiap perubahan, `PlayerData` mengirim `ProfileChanged` ke pemain itu.
+`start` dipanggil setelah `Net.start`. `fn` menerima tabel data dan tidak boleh yield. Setelah tiap perubahan, `PlayerData` mengirim `ProfileChanged` ke pemain itu, tanpa `purchaseHistory` dan `saveMark`.
 
-`recordResult` memakai fungsi murni `applyResult(data, result) -> data` supaya aturan "bintang tidak pernah turun" bisa dites tanpa Studio.
+`recordResult` hanya dipanggil untuk pemain yang berhak dapat hadiah ([Skor](../01-Desain/Skor-dan-Progresi.md)). Isinya fungsi murni `applyResult(data, result, today) -> Reward` di `ProfileRules.luau`, bersama migrasi dan pemangkasan tanda terima. Tesnya di `tests/ProfileSpec.luau`. Bonus VIP belum dihitung (D-20).
 
 ## 3. Versi dan migrasi
 
