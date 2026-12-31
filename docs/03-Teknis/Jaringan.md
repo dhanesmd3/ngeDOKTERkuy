@@ -56,7 +56,8 @@ Laju ditulis `isi ulang per detik / isi maksimum`.
 | `CancelStart` | C→S | kosong | Pemimpin, pad `Countdown` | 0,5 / 2 |
 | `LeaveParty` | C→S | kosong | Anggota pad, belum `Teleporting` | 1 / 2 |
 | `KickMember` | C→S | `userId` | Pemimpin, target anggota lain di pad yang sama | 1 / 2 |
-| `PlaySolo` | C→S | kosong | Tidak di pad, data termuat. Level dipilih server | 0,2 / 1 |
+| `PlaySolo` | C→S | kosong | Tidak di pad, tidak sedang berangkat. Level dipilih server; data yang belum termuat berarti L01 tanpa simpan | 0,2 / 1 |
+| `PartyAgain` | C→S | kosong | Datang bersama dari Hospital, belum lewat 60 detik, ada pad kosong | 0,5 / 2 |
 | `Equip` | C→S | `slot`, `itemId` | Slot ada, barang dimiliki | 2 / 5 |
 | `PartyChanged` | S→C | `party?` | Dikirim ke anggota pad. Kosong = keluar. Isinya tipe `Party` di `PadPanel.luau`; anggota pertama adalah pemimpin | |
 
@@ -201,7 +202,8 @@ end)
 ```
 
 - Simpan `ReservedServerId` sampai semua anggota sampai. Mengirim ulang anggota yang tertinggal memakai ID yang sama.
-- Panggilan bisa berhasil lalu gagal di detik terakhir. Tangani `TeleportService.TeleportInitFailed`: `Flooded` tunggu ±15 detik, `Failure` tunggu sebentar, selain itu berhenti dan tampilkan pesan. Jumlah ulangan ada di [Lobby §5](../01-Desain/Lobby.md#5-teleport).
+- Panggilan bisa berhasil lalu gagal di detik terakhir. Tangani `TeleportService.TeleportInitFailed`: `Flooded` tunggu ±15 detik, `Failure` tunggu sebentar, selain itu berhenti dan tampilkan pesan. Jumlah ulangan ada di [Lobby §5](../01-Desain/Lobby.md#5-teleport), angkanya di `Tuning.Travel`.
+- ID place tujuan diambil dari `Assets.places[game.GameId]`. Selama barisnya belum ada, Lobby menampilkan "The Hospital is not open yet".
 - `ReserveServerAsync`, `ShouldReserveServer`, dan `ReservedServerAccessCode` sudah usang.
 - Setel **Access Control** place Hospital supaya hanya bisa dimasuki lewat teleport dari experience kita.
 

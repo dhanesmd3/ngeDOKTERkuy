@@ -38,6 +38,7 @@ Net.remotes = {
 	LeaveParty = { place = "Lobby", from = "Client", rate = 1, burst = 2, fields = {} },
 	KickMember = { place = "Lobby", from = "Client", rate = 1, burst = 2, fields = { userId = "number" } },
 	PlaySolo = { place = "Lobby", from = "Client", rate = 0.2, burst = 1, fields = {} },
+	PartyAgain = { place = "Lobby", from = "Client", rate = 0.5, burst = 2, fields = {} },
 	Equip = { place = "Lobby", from = "Client", rate = 2, burst = 5, fields = { slot = "string", itemId = "string" } },
 
 	-- Lobby, server -> client

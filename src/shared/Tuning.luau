@@ -173,6 +173,15 @@ local Tuning = {
 		idleSeconds = 60, -- the leader is moved off the pad
 	},
 
+	-- Lobby -> Hospital. Docs: docs/01-Desain/Lobby.md §5.
+	Travel = {
+		retrySeconds = { 1, 2, 4 }, -- wait before each new try for the whole party
+		floodedSeconds = 15, -- Roblox asks for a longer wait
+		backSeconds = 30, -- the waiting screen offers a way back
+		giveUpSeconds = 60, -- the server stops waiting
+		partyAgainSeconds = 60, -- "Party up again" after coming back
+	},
+
 	Server = { simulationHz = 20, positionTolerance = 1.35 },
 }
 
