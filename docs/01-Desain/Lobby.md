@@ -31,7 +31,7 @@ Pemain baru harus bisa mencapai L01 dengan dua tindakan: injak pad, lalu tekan S
 
 ## 2. Tata ruang
 
-Ukuran sekitar 120 × 90 stud. Kamera di Lobby memakai kamera Roblox biasa, supaya pemain bisa melihat baju mereka dari dekat. Lompat boleh di Lobby.
+Lobby adalah halaman depan rumah sakit: pemain baru turun di depan pintu masuk, dan level dimulai dari sana. Ukuran sekitar 120 × 90 stud. Kamera di Lobby memakai kamera Roblox biasa, supaya pemain bisa melihat baju mereka dari dekat. Lompat boleh di Lobby.
 
 | Area | Letak | Isi | Tahap |
 |---|---|---|---|
@@ -42,6 +42,19 @@ Ukuran sekitar 120 × 90 stud. Kamera di Lobby memakai kamera Roblox biasa, supa
 | Ruang ganti | Kanan depan | Warna baju, topi | M1 |
 | Toko | Kanan belakang | Pintu tertutup "Opening soon" sampai M4 | M4 |
 | Dinding rekor | Dekat papan level | Rekor pribadi per level | M2 |
+
+Suasana di sekitarnya:
+
+| Benda | Letak | Yang bisa dilakukan |
+|---|---|---|
+| Gedung rumah sakit | Belakang papan level | Dilihat saja: menara berlambang hati, sayap rawat inap, sayap Emergency, helipad dengan baling-baling berputar pelan |
+| Garis pemandu di lantai | Dari tempat muncul | Hijau ke pad, kuning ke pojok lempar, ungu ke ruang ganti |
+| Ambulans | Kanan | Bisa dimasuki dari belakang, ada 2 tempat duduk |
+| 2 ranjang trampolin | Kiri dan kanan air mancur | Memantulkan pemain sekitar 15 stud |
+| Kursi roda, bangku, halte | Tersebar | Bisa diduduki. Kursi roda tidak bisa jalan |
+| Air mancur maskot hati, gapura, skuter, taman | Halaman | Hiasan |
+
+Tidak ada lambang palang dalam warna apa pun. Penanda rumah sakitnya hati, garis detak, dan huruf H. Tulisan di papan nama dipasang oleh `Scenery` di client, jadi bisa diterjemahkan.
 
 Batas pemain Lobby awal: 20 orang. Tidak ada kegiatan di Lobby yang menghasilkan Coins.
 
@@ -126,7 +139,7 @@ Tujuannya membuat orang bermain sambil menunggu dan belajar melempar tanpa dibac
 
 | Isi | Cara kerja |
 |---|---|
-| Boneka pasien | Diambil dan dilempar dengan modul lempar yang sama dengan level |
+| Boneka pasien | 6 tokoh berbeda di boks bayi. Diambil dan dilempar dengan modul lempar yang sama dengan level |
 | Ranjang sasaran | Mengeluarkan konfeti saat kena, lalu boneka kembali ke rak. Bunyi menyusul saat berkas suara sudah ada |
 | Sasaran bergerak | Ranjang beroda yang maju mundur |
 | Penghitung tangkapan | Angka tangkapan beruntun antar pemain, kembali ke 0 saat jatuh |
@@ -141,7 +154,7 @@ Tujuannya membuat orang bermain sambil menunggu dan belajar melempar tanpa dibac
 
 ## 7. Ruang ganti
 
-M1: 4 warna baju dan 3 topi (topi bedah, topi cermin, topi tinggi), semuanya gratis. Panelnya terbuka saat berdiri di panggung bundar depan cermin dan tertutup saat turun. Pola di atas topi mengikuti warna baju, jadi warna tetap terbaca tanpa melihat warna. Yang belum memilih mendapat warna dari UserId-nya. Kalau dua orang di pesta memakai warna sama, Hospital memberi warna lain di ronde itu supaya cincin pemain tetap beda. Avatar Roblox tetap dipakai sebagai badan; baju dokter menjadi lapisan luar.
+M1: 4 warna baju dan 3 topi (topi bedah, topi cermin, topi tinggi), semuanya gratis. Panelnya terbuka saat berdiri di panggung bundar depan cermin dan tertutup saat turun. Pola di atas topi mengikuti warna baju, jadi warna tetap terbaca tanpa melihat warna. Yang belum memilih mendapat warna dari UserId-nya. Kalau dua orang di pesta memakai warna sama, Hospital memberi warna lain di ronde itu supaya cincin pemain tetap beda. Avatar Roblox tetap dipakai sebagai badan; baju dokter menjadi lapisan luar: baju berkerah V dengan saku, tali pinggang, stetoskop, kartu nama, dan sepatu.
 
 ## 8. Toko
 

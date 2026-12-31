@@ -38,7 +38,7 @@ Dinding, lantai, dan tabrakan greybox dibuat dari Part di Studio. `Map_Lxx` di b
 
 | Nama berkas | Jenis | Isi | Pemilik | Tahap | P | Status |
 |---|---|---|---|---|---|---|
-| `Lobby.rbxm` di `assets/maps/` | Map | Susunan Part: halaman klinik, 4 pad, papan, pojok lempar, pojok baju, toko tertutup | Dhanes | M0 | 1 | final |
+| `Lobby.rbxm` di `assets/maps/` | Map | Susunan Part: halaman depan rumah sakit, gedung, 4 pad, papan, pojok lempar, pojok baju, toko tertutup, ambulans | Dhanes | M0 | 1 | final |
 | `Lobby_Shell` | Bangunan | Halaman klinik mainan: lantai, pagar rendah, pintu masuk | Dhanes | M1 | 2 | belum |
 | `Lobby_Pad` | Bangunan | Pad bundar 4 kursi mainan + papan kecil | Dhanes | M1 | 1 | belum |
 | `Lobby_LevelBoard` | Bangunan | Papan tiga bab: klinik, rumah sakit kota, kapal | Dhanes | M1 | 1 | belum |
@@ -50,6 +50,8 @@ Dinding, lantai, dan tabrakan greybox dibuat dari Part di Studio. `Map_Lxx` di b
 | `Prop_LobbyDecor` | Hiasan | Bangku, balon, ambulans mainan parkir | Dhanes | M1 | 3 | belum |
 
 Halaman, pad, papan, pojok lempar, pojok baju, toko, dan hiasan di atas sudah punya versi Part di `Lobby.rbxm` (D-08). Model Blender-nya baru perlu dibuat kalau versi Part dirasa kurang, karena mesh harus diunggah orang dulu.
+
+Kalau menambah Part ke Lobby, ingat harganya. Taksiran dari pengukuran di Studio: bola sekitar 540 segitiga, silinder 95, kotak 12. Pakai bola hanya untuk benda besar atau yang dilihat dari dekat.
 
 ## Bab 1: Clinic
 
