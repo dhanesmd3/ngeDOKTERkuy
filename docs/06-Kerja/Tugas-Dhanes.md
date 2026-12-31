@@ -10,7 +10,7 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 
 ## Permintaan untuk Alek
 
-- (kosong)
+- Dari D-03, untuk `src/hospital/server/init.server.luau`: panggil `PlayerData.start()` tepat setelah `Net.start("Hospital")`. Saat ronde selesai, panggil `PlayerData.recordResult(player, result)` untuk tiap pemain yang berhak. Balasannya `nil` berarti tidak tersimpan, dan pemain itu perlu diberi tahu. Cara pakainya di [Data Pemain §2](../03-Teknis/Data-Pemain.md#2-pintu-masuk).
 
 ## M0 Fondasi
 
@@ -31,12 +31,13 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 - **Coba:** layar contoh yang memajang semua komponen, dicek di emulator HP kecil dan PC.
 - **Hasil:** semua komponen di [UI §4](../04-Seni/UI.md) ada di `Gallery`, dicek di 667 × 375, 844 × 390, 1024 × 768, dan 1920 × 1080 tanpa area sentuh di bawah 48. Belum: stik gamepad asli (fokus dan tombol B baru lewat simulasi) dan HP sungguhan. Ikon masih karakter sementara.
 
-### [ ] D-03 PlayerData
+### [~] D-03 PlayerData
 - **Tunggu:** D-01, dan keputusan pustaka di [ADR](../07-Keputusan/README.md)
 - **Wilayah:** `src/sharedServer/`
 - **Baca dulu:** [Data Pemain](../03-Teknis/Data-Pemain.md)
 - **Kerjakan:** muat, simpan, kunci sesi, versi data, dan fungsi `getProgress`, `recordResult`, `canPlay`.
 - **Coba:** dapat bintang, keluar, masuk lagi, bintang masih ada. Buka dua sesi bersamaan, data tidak tertimpa.
+- **Hasil:** `PlayerData` jalan di Lobby dengan data sementara Studio: simpan, lepas kunci saat keluar, muat lagi, `commit` tepat satu kali, teleport batal, simpan gagal, dan data versi lebih baru ditolak. Kunci dari server lain ditiru lewat data buatan, dan bintang setelah masuk lagi dicek dengan salinan data karena Studio memberi ID baru. Belum: DataStore sungguhan, dua server sungguhan, dan akun yang sama masuk dua kali; butuh experience uji. Angka hadiah Coins masih di `ProfileRules.luau`, perlu PR kecil untuk pindah ke `Tuning.luau`.
 
 ### [ ] D-04 Kerangka Lobby
 - **Tunggu:** D-01
