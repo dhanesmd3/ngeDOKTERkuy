@@ -8,10 +8,12 @@ local Net = require(ReplicatedStorage.Shared.Net)
 local PadPanel = require(script.PadPanel)
 local PadSigns = require(script.PadSigns)
 local PlayButtons = require(script.PlayButtons)
+local Practice = require(script.Practice)
 local Text = require(ReplicatedStorage.SharedClient.UI.Text)
 local Toast = require(ReplicatedStorage.SharedClient.UI.Toast)
 local WaitScreen = require(script.WaitScreen)
 local WallBoard = require(script.WallBoard)
+local WardrobeView = require(script.WardrobeView)
 
 Text.register({ ["welcome.back"] = "Welcome back, doctor!" })
 
@@ -39,6 +41,8 @@ PadPanel.start(LevelBoard.open)
 PlayButtons.start()
 WaitScreen.start()
 WallBoard.start()
+task.spawn(Practice.start)
+task.spawn(WardrobeView.start, PlayButtons.setDressing)
 if me:GetAttribute("ReturnedFrom") then
 	WallBoard.showSaving()
 end
