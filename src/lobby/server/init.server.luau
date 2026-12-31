@@ -4,6 +4,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 
 local Departure = require(script.Departure)
 local LevelCatalog = require(ReplicatedStorage.Shared.LevelCatalog)
+local Meshes = require(ReplicatedStorage.SharedClient.Meshes)
 local Net = require(ReplicatedStorage.Shared.Net)
 local Pads = require(script.Pads)
 local PartyRules = require(script.PartyRules)
@@ -19,8 +20,6 @@ PlayerData.start()
 Departure.start()
 Pads.start()
 Welcome.start()
-Practice.start()
-Wardrobe.start()
 
 Net.onServer("PlaySolo", function(player)
 	if Pads.isOnPad(player) or Departure.isAway(player) then
@@ -32,5 +31,11 @@ Net.onServer("PlaySolo", function(player)
 		Net.get("Notice"):FireClient(player, { key = problem, tone = "Info" })
 	end
 end)
+
+-- Dolls and clothes are put together from the models, so these two wait for them.
+Meshes.load()
+Meshes.dress(workspace.Lobby)
+Practice.start()
+Wardrobe.start()
 
 print(`[Lobby] server ready, {#LevelCatalog.levels} levels in the catalog`)
