@@ -61,6 +61,7 @@ Modul yang mau dites di Lune tidak boleh memanggil `game:GetService` di baris pa
 | Atribut Workspace | Jenis | Guna |
 |---|---|---|
 | `DevLevelId` | string | Level yang dimuat. Mengabaikan kunci bintang dan level belum rilis |
+| `DevGallery` | boolean | Di place Lobby: membuka layar pajangan semua komponen UI |
 | `DevRealData` | boolean | DataStore sungguhan, lihat [Data Pemain §7](Data-Pemain.md#7-studio-dan-pengujian) |
 
 Semua atribut `Dev…` hanya dibaca kalau `RunService:IsStudio()`. Di server asli diabaikan.
