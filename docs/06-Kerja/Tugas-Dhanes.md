@@ -12,6 +12,8 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 
 - Dari D-03, untuk `src/hospital/server/init.server.luau`: panggil `PlayerData.start()` tepat setelah `Net.start("Hospital")`. Saat ronde selesai, panggil `PlayerData.recordResult(player, result)` untuk tiap pemain yang berhak. Balasannya `nil` berarti tidak tersimpan, dan pemain itu perlu diberi tahu. Cara pakainya di [Data Pemain §2](../03-Teknis/Data-Pemain.md#2-pintu-masuk).
 - Dari D-07, untuk A-08: saat pemain pulang ke Lobby, sertakan `TeleportData` yang sama seperti saat mereka datang ([Jaringan §8](../03-Teknis/Jaringan.md#8-teleport)). Lobby memakainya untuk sambutan, bintang yang terbang, dan tombol "Party up again".
+- Dari D-09, untuk A-03: rumus lempar sudah ada di `src/sharedClient/ThrowRules.luau` (bantuan bidik, lengkung, perkiraan teman yang berlari). Tolong pakai yang itu supaya lemparan di level sama dengan di pojok lempar. Kalau angkanya perlu diubah, ubah di `Tuning.Throw`.
+- Dari D-09, untuk A-02 atau A-05: pasang baju di Hospital dengan `Outfits.wear(character, suit, hat)`, memakai `equipped.Suit` dan `equipped.Hat` dari `PlayerData`, atau `Outfits.default(userId)` kalau kosong. Kalau dua dokter memilih warna yang sama, beri salah satunya warna lain untuk ronde itu.
 
 ## M0 Fondasi
 
@@ -79,15 +81,25 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 - **Coba:** emulator HP lancar, pad dan papan level langsung terlihat dari tempat muncul.
 - **Hasil:** halaman klinik mainan lengkap: gedung klinik, 4 pad berkursi warna, papan level dengan tiga bangunan bab, pojok lempar, pojok baju, toko, ambulans, dan cahaya cerah di `lobby.project.json`. Semuanya dari Part, bukan mesh Blender, karena mesh harus diunggah orang dulu. Diukur di Studio: 556 Part, paling banyak 36 draw call dan 93 ribu segitiga. Pad dan papan terlihat dari tempat muncul di emulator 667 × 375, 844 × 390, 1024 × 768, dan 1920 × 1080, dan 4 client yang digerakkan skrip mencapai 12 tempat tanpa tersendat. Belum: kelancaran di HP sungguhan. Toko, pojok baju, dan pojok lempar baru bentuknya.
 
-### [ ] D-09 Baju dokter dan pojok latihan
+### [~] D-09 Baju dokter dan pojok latihan
 - **Tunggu:** D-04
 - **Wilayah:** `src/lobby/`, `src/sharedClient/`
 - **Kerjakan:** 4 warna dokter, topi, dan boneka pasien yang bisa dilempar sambil menunggu teman. Pojok ini memakai modul lempar dari A-03; selama belum ada, pakai bola biasa.
 - **Coba:** 2 pemain bisa saling lempar boneka sambil menunggu hitungan.
+- **Hasil:** 4 warna baju dengan pola topi berbeda, 3 topi, cermin, pilihan yang tersimpan, dan pojok lempar dengan 6 boneka, ranjang sasaran, ranjang berjalan, dan penghitung tangkapan. Dicek dengan 4 client yang digerakkan skrip (38 pemeriksaan, termasuk 20 dari 20 lemparan tertangkap, boneka selalu di dalam pagar, dan data ngawur ditolak), serta tampilannya di 667 × 375, 844 × 390, 1024 × 768, dan 1920 × 1080. A-03 belum ada, jadi rumus lemparnya dibuat di `src/sharedClient/ThrowRules.luau` supaya bisa dipakai Hospital. Uji pad pesta tetap 33 dari 33 kalau semua client lancar. Kalau dua client sengaja dibuat 3 gambar per detik, beberapa pemeriksaan pad gagal, di versi ini maupun di versi sebelumnya. Belum: dicoba tangan manusia, HP dan gamepad asli, bunyi (belum ada berkas suara), dan tos. Baju dan boneka dari Part, bukan mesh Blender.
 
 ### [ ] D-10 Gerbang M1 bersama Alek
 - **Tunggu:** D-07, A-10
 - **Kerjakan:** jalankan daftar gerbang M1 di [Roadmap](Roadmap.md) dan isi [Playtest](Playtest.md) dari minimal 5 orang luar.
+- **Diperiksa 31 Desember 2026: belum lolos.** Lobby siap, tapi belum ada level yang bisa dimainkan.
+
+| Syarat | Keadaan | Yang kurang |
+|---|---|---|
+| 4 orang lewat pad sampai di server yang sama | Sisi Lobby lolos dengan teleport tiruan | Lobby dan Hospital dipublikasikan di satu experience uji, ID-nya diisi di `Assets.places`, dan A-08 |
+| L01 sampai L03 selesai, solo dan berempat | Belum bisa dicoba | A-02 sampai A-07, A-09, A-11 |
+| Orang baru menyelesaikan L01 tanpa dijelaskan | Belum bisa dicoba | A-06, A-07, A-09, lalu satu orang yang belum pernah main |
+| Bintang tersimpan dan L02 terbuka setelah L01 | Sisi Lobby lolos dengan data Studio | A-10, dan DataStore sungguhan di experience uji |
+| Minimal 5 orang luar mencoba | Belum ada | Semua baris di atas |
 
 ## M2 Bab 1 tamat
 

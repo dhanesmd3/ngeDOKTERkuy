@@ -28,6 +28,7 @@ local PlayButtons = {}
 
 local loaded = false
 local onPad = false
+local dressing = false
 
 local function playSolo()
 	Net.get("PlaySolo"):FireServer({})
@@ -93,7 +94,7 @@ function PlayButtons.start()
 
 	local shown = -1
 	RunService.Heartbeat:Connect(function()
-		gui.Enabled = not onPad and me:GetAttribute("Departing") == nil
+		gui.Enabled = not onPad and not dressing and me:GetAttribute("Departing") == nil
 		local expires = me:GetAttribute("PartyAgainUntil") :: number?
 		local left = if expires then math.max(0, math.ceil(expires - workspace:GetServerTimeNow())) else 0
 		if left ~= shown then
@@ -119,6 +120,10 @@ end
 
 function PlayButtons.setLoaded()
 	loaded = true
+end
+
+function PlayButtons.setDressing(value: boolean)
+	dressing = value
 end
 
 function PlayButtons.setOnPad(value: boolean)
