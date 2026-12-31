@@ -16,6 +16,8 @@ Berkas di `tests/`:
 | Berkas | Isi |
 |---|---|
 | `SharedSpec.luau` | Pemeriksaan untuk `LevelCatalog`, `TeleportContract`, `Tuning` |
+| `UISpec.luau` | Ukuran layar, teks, dan bilah di kit UI |
+| `ProfileSpec.luau` | Hadiah ronde, migrasi, dan tanda terima di `ProfileRules` |
 | `Run.server.luau` | Menjalankan semua spec saat Play. Diam di server asli |
 
 Tekan Play. Output harus memuat `[Tests] … checks passed`. Baris merah dengan pesan = gagal.
@@ -36,7 +38,6 @@ Spec berikutnya dan sumber contohnya:
 | Pilihan Intern | [Bot Intern §6](../01-Desain/Bot-Intern.md#6-bentuk-logika) |
 | Pengatur kejadian | [Chaos §7](../01-Desain/Chaos.md#7-urutan-uji) |
 | Data level | [Kontrak Data](Kontrak-Data.md#4-leveldef) |
-| `migrate`, `applyResult` | [Data Pemain](Data-Pemain.md#3-versi-dan-migrasi) |
 
 **Nanti dengan Lune.** Lune menjalankan Luau tanpa Studio, cocok untuk CI. Versi yang dicek: 0.11.2. Belum dipasang; butuh persetujuan berdua. Karena modul `src/shared` saling memanggil lewat `require("./Nama")` dan spec menerima argumen, pembungkusnya cukup satu berkas kecil di luar `tests/`, mis. `tools/run-tests.luau`:
 
