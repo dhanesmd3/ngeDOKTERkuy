@@ -81,6 +81,27 @@ Uji di: 667 × 375, 844 × 390, 1024 × 768, 1920 × 1080.
 
 Diambil dari repo lama: cara `Style.card` menumpuk bayangan, tepi, dan muka; `Style.scale` yang mengikuti tinggi layar; `Style.text` dengan batas ukuran. Warna toska kusamnya tidak dipakai.
 
+Cara pakai:
+
+```lua
+local UI = ReplicatedStorage.SharedClient.UI
+local Button = require(UI.Button)
+local Text = require(UI.Text)
+
+Text.register({ ["result.next"] = "Next: {Level}" }) -- sekali per file, teks sumber bahasa Inggris
+
+Button.new(parent, {
+	variant = "Primary",
+	content = { key = "result.next", args = { Level = levelName } },
+	onActivated = function() end,
+})
+```
+
+- Isi teks punya tiga bentuk: `"kunci"`, `{ key, args }`, atau `{ raw = … }` untuk yang tidak diterjemahkan, seperti nama pemain.
+- Mulai layar dengan `Scale.screen(nama, urutan)`, lalu `Scale.apply(panel)` pada panelnya. Teks dan area sentuh menyesuaikan sendiri.
+- Contoh setiap komponen ada di `Gallery.luau`. Membukanya: atribut `DevGallery`, lihat [Testing §2](../03-Teknis/Testing.md#2-solo-di-studio).
+- Selama `Assets.images` kosong, `Icon` memakai karakter sementara.
+
 Aturan pemakaian:
 
 1. Kit tidak tahu apa pun tentang pasien, level, atau Coins. Data masuk lewat argumen.
