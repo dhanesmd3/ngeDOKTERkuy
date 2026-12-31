@@ -18,6 +18,11 @@ passed += require(script.Parent.SharedSpec)(
 )
 passed += require(script.Parent.UISpec)(require(UI.Scale), require(UI.Text), require(UI.Meter))
 passed += require(script.Parent.ProfileSpec)(require(ServerScriptService.SharedServer.ProfileRules))
+passed += require(script.Parent.ThrowSpec)(
+	require(ReplicatedStorage.SharedClient.ThrowRules),
+	require(ReplicatedStorage.SharedClient.Outfits),
+	require(Shared.Tuning)
+)
 
 -- The Lobby's own rules only exist in the Lobby place.
 local partyRules = ServerScriptService.Server:FindFirstChild("PartyRules")
