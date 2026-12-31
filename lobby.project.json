@@ -4,7 +4,8 @@
     "$className": "DataModel",
     "ReplicatedStorage": {
       "Shared": { "$path": "src/shared" },
-      "SharedClient": { "$path": "src/sharedClient" }
+      "SharedClient": { "$path": "src/sharedClient" },
+      "Lobby": { "$path": "src/lobby/shared" }
     },
     "ServerScriptService": {
       "SharedServer": { "$path": "src/sharedServer" },
