@@ -48,16 +48,21 @@ Kit yang jatuh tidak menjadi kotor. Lemparan meleset sudah membuang waktu, jadi 
 
 ### Lempar
 
-| Hal | Barang | Pasien |
-|---|---|---|
-| Kecepatan datar tanpa bantuan | 31 stud/detik | 28 stud/detik |
-| Kecepatan naik | 13 stud/detik | 15 stud/detik |
-| Gravitasi khusus lemparan | 46 stud/detik² | 46 stud/detik² |
-| Jarak bantuan bidik | 4,5 sampai 28 stud | 4,5 sampai 28 stud |
-| Waktu terbang ke mesin | 0,6 detik | 0,77 detik |
-| Waktu terbang ke teman | 0,55 detik | 0,77 detik |
+Barang dilempar dengan salah satu dari dua gaya. Gayanya dipilih acak saat barang diambil, jadi busur yang terlihat sebelum melempar sudah benar.
 
-Server menghitung busur dari angka di atas. Jangan memakai fisika bebas Roblox untuk benda yang memengaruhi koin, karena hasilnya bisa berbeda di tiap layar. Client boleh memutar benda dan menambah jejak.
+| Hal | Ayun Bawah (`Under`) | Lempar Atas (`Over`) | Pasien |
+|---|---|---|---|
+| Gerak | Jongkok, lalu mengayun ke atas | Dari belakang kepala, badan membungkuk | Belum dibuat (A-03) |
+| Ancang-ancang sesudah tombol | 0,3 detik | 0,27 detik | belum ditentukan |
+| Kecepatan datar | 20 stud/detik | 36 stud/detik | 28 stud/detik |
+| Waktu terbang | 0,5 sampai 1 detik, ikut jarak | 0,3 sampai 0,8 detik, ikut jarak | 0,77 detik |
+| Jarak tanpa tujuan | 14 stud | 18 stud | ikut kecepatan |
+| Gravitasi khusus lemparan | 46 stud/detik² | 46 stud/detik² | 46 stud/detik² |
+| Jarak bantuan bidik | 4,5 sampai 28 stud | 4,5 sampai 28 stud | 4,5 sampai 28 stud |
+
+Server menghitung busur dari angka di atas. Jangan memakai fisika bebas Roblox untuk benda yang memengaruhi koin, karena hasilnya bisa berbeda di tiap layar. Client boleh menambah jejak, debu, dan gepeng.
+
+**Jatuh, memantul, terguling.** `src/sharedClient/Tumble.luau` menghitung seluruh jalan benda dari tangan sampai diam: kepala, perut, kaki, dan tangan boneka masing-masing bisa membentur lantai, pagar, dan perabot. Ini hitungan sendiri, bukan fisika Roblox, jadi server menentukan titik berhentinya dan semua layar menampilkan jatuh yang sama. Putaran awalnya sedikit acak supaya tidak ada jatuh yang sama persis. Kasur meredam, jadi benda yang dibidik ke ranjang tetap di ranjang. Angkanya di `Tuning.Throw.fall`.
 
 ### Bantuan bidik
 
@@ -69,7 +74,7 @@ Saat Lempar ditekan, server mencari tujuan dalam ±24° dari arah hadap:
 4. Belokkan arah dan sesuaikan kecepatan datar supaya jatuh tepat di tujuan.
 5. Tidak ada tujuan = lempar lurus sejauh kecepatan biasa.
 
-Teman yang bergerak dibidik ke posisi perkiraan 0,55 detik lagi, maksimal 6 stud dari posisi sekarang. Tujuan yang akan dipilih diberi lingkaran kuning **sebelum** tombol ditekan, jadi pemain belajar mempercayainya.
+Teman yang bergerak dibidik ke posisi perkiraan saat benda sampai, maksimal 6 stud dari posisi sekarang. Tujuan yang akan dipilih diberi lingkaran kuning **sebelum** tombol ditekan, jadi pemain belajar mempercayainya.
 
 ### Tangkapan teman
 

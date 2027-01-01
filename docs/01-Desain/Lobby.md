@@ -145,6 +145,9 @@ Tujuannya membuat orang bermain sambil menunggu dan belajar melempar tanpa dibac
 | Penghitung tangkapan | Angka tangkapan beruntun antar pemain, kembali ke 0 saat jatuh |
 | Papan petunjuk | Tiga gambar: ambil, hadap, lempar |
 
+- Dua gaya lempar dipilih acak setiap boneka diambil ([Gameplay Inti §3](Gameplay-Inti.md#3-pegang-taruh-lempar-tangkap)).
+- Boneka yang jatuh memantul dari lantai dan pagar, terguling, lalu diam. Boleh diambil lagi selagi terguling.
+- Boneka yang masuk ranjang berbaring 1,6 detik, lalu kembali ke rak.
 - Kontrol dan bantuan bidik sama persis dengan di level. Kamera tetap kamera Lobby. Tos menyusul bersama A-03.
 - Teman bertangan kosong menangkap sendiri. Teman yang sudah memegang boneka kena "Bonk!" dan boneka memantul.
 - Tidak ada Coins. Kalau diberi hadiah, orang akan berdiam di sini.

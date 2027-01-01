@@ -150,9 +150,10 @@ Cara server memilih tujuan ada di [Gameplay Inti §3](Gameplay-Inti.md#3-pegang-
 1. Perkiraan dihitung client dengan fungsi yang sama seperti server. Hasil akhir tetap milik server.
 2. Tujuan dipertahankan selama masih dalam ±28° supaya lingkaran tidak berpindah-pindah.
 3. HP: menahan Throw menampilkan busur dan memperlambat putaran hadap 40%. Dilepas = dilempar. Ketuk cepat langsung melempar.
-4. PC dan gamepad: Throw melempar saat ditekan. Tidak ada tahan.
-5. Pilihan **Aim help**: Normal (±24°) atau Strong (±32°). Pilihan ini gratis dan tersedia di semua perangkat. Tidak bisa dimatikan pada versi pertama.
-6. Pasien selalu diutamakan ke tempat yang sesuai langkah berikutnya. Kalau tidak ada, ke ranjang kosong.
+4. PC dan gamepad: Throw melempar saat ditekan. Tidak ada tahan. Badan langsung mengambil ancang-ancang, lalu benda lepas 0,27 sampai 0,3 detik kemudian. Tujuannya dikunci saat tombol ditekan.
+5. Dokter memegang benda dengan dua tangan, menghadap ke tujuan saat melempar, dan penangkap mengulurkan tangan sebelum benda sampai. Kaki tetap berjalan kalau pemain sedang berjalan. Posenya di `ThrowPoses`.
+6. Pilihan **Aim help**: Normal (±24°) atau Strong (±32°). Pilihan ini gratis dan tersedia di semua perangkat. Tidak bisa dimatikan pada versi pertama.
+7. Pasien selalu diutamakan ke tempat yang sesuai langkah berikutnya. Kalau tidak ada, ke ranjang kosong.
 
 ## 6. Aksesibilitas
 
