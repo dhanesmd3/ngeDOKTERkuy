@@ -6,7 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Tuning = require(ReplicatedStorage.Shared.Tuning)
 
-export type Kind = "item" | "patient"
+export type Style = "Under" | "Over"
 export type Target = {
 	position: Vector3, -- where the thing must arrive, already led for moving targets
 	isFriend: boolean,
@@ -16,6 +16,8 @@ export type Target = {
 local FLAT = Vector3.new(1, 0, 1)
 
 local ThrowRules = {}
+
+ThrowRules.styles = { "Under", "Over" } :: { Style }
 
 function ThrowRules.flat(direction: Vector3): Vector3?
 	local flat = direction * FLAT
@@ -41,9 +43,10 @@ function ThrowRules.pick(from: Vector3, facing: Vector3, targets: { Target }): T
 	return best
 end
 
-function ThrowRules.secondsTo(kind: Kind, isFriend: boolean): number
-	local numbers = Tuning.Throw[kind]
-	return if isFriend then numbers.toFriendSeconds else numbers.toMachineSeconds
+-- Flight time of an item over `distance`.
+function ThrowRules.secondsTo(style: Style, distance: number): number
+	local numbers = Tuning.Throw.styles[style]
+	return math.clamp(distance / numbers.speed, numbers.minSeconds, numbers.maxSeconds)
 end
 
 -- Where someone who keeps running will be when the throw arrives.
@@ -57,20 +60,19 @@ function ThrowRules.aim(from: Vector3, to: Vector3, seconds: number): Vector3
 	return (to - from) / seconds + Vector3.new(0, Tuning.Throw.gravity * seconds / 2, 0)
 end
 
--- Start velocity without a target.
-function ThrowRules.straight(facing: Vector3, kind: Kind): Vector3
-	local numbers = Tuning.Throw[kind]
-	return facing * numbers.speed + Vector3.new(0, numbers.lift, 0)
-end
-
 function ThrowRules.position(from: Vector3, velocity: Vector3, seconds: number): Vector3
 	return from + velocity * seconds - Vector3.new(0, Tuning.Throw.gravity * seconds * seconds / 2, 0)
 end
 
--- Seconds until the thing comes down to height `floor`.
-function ThrowRules.landSeconds(from: Vector3, velocity: Vector3, floor: number): number
-	local gravity, up = Tuning.Throw.gravity, velocity.Y
-	return (up + math.sqrt(math.max(0, up * up + 2 * gravity * (from.Y - floor)))) / gravity
+-- How the thing turns on its way (world axis, radians per second). A friend gets whole turns, so it arrives
+-- upright; anything else gets a bit of chance (`luck`, three numbers from -1 to 1), so no fall is the same.
+function ThrowRules.spin(facing: Vector3, style: Style, seconds: number, isFriend: boolean, luck: Vector3): Vector3
+	local numbers = Tuning.Throw.styles[style]
+	local side = facing:Cross(Vector3.yAxis)
+	if isFriend then
+		return side * (numbers.flips * 2 * math.pi / seconds)
+	end
+	return side * (numbers.spin * (1 + luck.X * 0.35)) + Vector3.yAxis * (luck.Y * 3) + facing * (luck.Z * 3)
 end
 
 return ThrowRules

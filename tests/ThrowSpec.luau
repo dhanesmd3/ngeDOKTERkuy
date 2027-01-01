@@ -1,7 +1,7 @@
 --!strict
--- Throw arcs, aim help and doctor outfits. Same rules as SharedSpec: modules are passed in.
+-- Throw arcs, aim help, falls and doctor outfits. Same rules as SharedSpec: modules are passed in.
 
-return function(ThrowRules: any, Outfits: any, Tuning: any): number
+return function(ThrowRules: any, Tumble: any, Outfits: any, Tuning: any): number
 	local passed = 0
 	local function check(condition: any, message: string)
 		assert(condition, message)
@@ -29,9 +29,33 @@ return function(ThrowRules: any, Outfits: any, Tuning: any): number
 	local velocity = ThrowRules.aim(from, to, 0.6)
 	check((ThrowRules.position(from, velocity, 0.6) - to).Magnitude < 0.01, "an aimed throw arrives")
 	check(ThrowRules.position(from, velocity, 0.3).Y > from.Y, "and flies in an arc")
-	local free = ThrowRules.straight(ahead, "item")
-	local seconds = ThrowRules.landSeconds(from, free, 0.5)
-	check(math.abs(ThrowRules.position(from, free, seconds).Y - 0.5) < 0.01, "a free throw ends on the floor")
+	for _, style in ThrowRules.styles do
+		local numbers = Tuning.Throw.styles[style]
+		check(ThrowRules.secondsTo(style, 0) == numbers.minSeconds, `{style}: a short throw still flies`)
+		check(ThrowRules.secondsTo(style, 100) == numbers.maxSeconds, `{style}: a long throw does not hang`)
+		local turns = ThrowRules.spin(ahead, style, 0.5, true, Vector3.one).Magnitude * 0.5 / (2 * math.pi)
+		check(math.abs(turns - math.round(turns)) < 0.001, `{style}: a friend gets whole turns`)
+	end
+
+	local low, high = Vector3.new(-40, 0, -40), Vector3.new(40, 0, 40)
+	local bedBox = { name = "Bed", cframe = CFrame.new(0, 1, 0), size = Vector3.new(4, 2, 6), soft = true }
+	local function fall(velocity: Vector3, spin: Vector3, boxes: { any }): any
+		local start = { cframe = CFrame.new(0, 5, 0), velocity = velocity, spin = spin }
+		return Tumble.run(start, { floor = 0, low = low, high = high, boxes = boxes })
+	end
+	for index, spin in { Vector3.zero, Vector3.new(-11, 1, 2), Vector3.new(6, -3, 1), Vector3.new(0, 2, 9) } do
+		local speed = Vector3.new(0, 4, -8 * index)
+		local path = fall(speed, spin, {})
+		local rest = path.frames[#path.frames].Position
+		check(path.seconds < Tuning.Throw.fall.maxSeconds, `fall {index} comes to rest`)
+		check(rest.Y > 0.2 and rest.Y < 1.3, `fall {index} ends on the floor`)
+		check(math.abs(rest.X) < 40 and math.abs(rest.Z) < 40, `fall {index} stays inside`)
+		check(#path.hits >= 2 and path.hits[1].on == "Floor", `fall {index} bounces`)
+		check((fall(speed, spin, {}).frames[#path.frames].Position - rest).Magnitude == 0, `fall {index} is repeatable`)
+	end
+	local walled = fall(Vector3.new(0, 4, -70), Vector3.zero, {})
+	check(walled.frames[#walled.frames].Position.Z > -40, "the border stops a fast throw")
+	check(fall(Vector3.new(3, 2, 2), Vector3.new(-5, 0, 0), { bedBox }).on == "Bed", "a mattress keeps what lands on it")
 	local far = ThrowRules.lead(from, Vector3.new(100, 0, 0), 0.55)
 	check(math.abs(far.X - Tuning.Throw.maxLead) < 0.01, "the lead has a limit")
 	local near = ThrowRules.lead(from, Vector3.new(10, 50, 0), 0.5)
