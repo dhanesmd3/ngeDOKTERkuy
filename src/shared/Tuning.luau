@@ -37,17 +37,38 @@ local Tuning = {
 		calledAimAssistDegrees = 32, -- after the "Throw it to me!" ping
 		calledSeconds = 4,
 		gravity = 46,
-		releaseHeight = 3.5,
-		item = { speed = 31, lift = 13, toMachineSeconds = 0.6, toFriendSeconds = 0.55 },
+		-- Items: one of these two, picked at random when the item is taken. `windup`: from the button until it
+		-- leaves the hands. `range`: how far without a target. `ahead` and `height`: where it leaves the hands.
+		-- `flips`: turns on the way to a friend, backward is positive. `spin`: radians per second otherwise.
+		styles = {
+			Under = { windup = 0.3, recover = 0.42, speed = 20, minSeconds = 0.5, maxSeconds = 1, range = 14, ahead = 1.9, height = 3.6, flips = 1, spin = 6 },
+			Over = { windup = 0.27, recover = 0.43, speed = 36, minSeconds = 0.3, maxSeconds = 0.8, range = 18, ahead = 1.6, height = 5.6, flips = -2, spin = -11 },
+		},
+		releaseHeight = 3.5, -- patients
+		item = { speed = 31, lift = 13, toMachineSeconds = 0.6, toFriendSeconds = 0.55 }, -- old, until `styles` is used everywhere
 		patient = { speed = 28, lift = 15, toMachineSeconds = 0.77, toFriendSeconds = 0.77 },
 		catchRadius = 2.8,
 		catchHeight = 7,
 		maxLead = 6, -- how far ahead of a running friend the throw is aimed
+		-- After the flight: bouncing, tumbling, sliding. Shares are 0 to 1, losses are per second.
+		fall = {
+			bounce = 0.5,
+			softBounce = 0.35, -- mattress
+			keep = 0.8, -- of its sideways speed and spin, at each bounce
+			softKeep = 0.08, -- the same on a mattress
+			friction = 0.8,
+			stickSpeed = 2.2, -- slower than this it does not bounce
+			spinLoss = 2.6,
+			slideLoss = 1.6,
+			softLoss = 14,
+			maxSeconds = 4.5,
+		},
 	},
 
 	-- Throwing corner in the Lobby. Docs: docs/01-Desain/Lobby.md §6.
 	Practice = {
 		dollIdleSeconds = 20, -- an untouched doll goes back to the rack
+		bedRestSeconds = 1.6, -- a doll lies on the bed this long before it goes back
 		bedTravel = 4.5, -- the moving bed goes this far each way
 		bedSeconds = 7, -- there and back
 	},

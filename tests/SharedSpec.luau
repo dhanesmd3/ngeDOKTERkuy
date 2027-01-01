@@ -100,6 +100,10 @@ return function(LevelCatalog: any, TeleportContract: any, Tuning: any): number
 		local height = throw.releaseHeight + kind.lift * t - throw.gravity * t * t / 2
 		check(height > 0 and height < throw.catchHeight, "an assisted throw arrives between floor and head")
 	end
+	for name, style in throw.styles do
+		check(style.range > throw.minRange and style.range <= throw.maxRange, `{name} without a target stays in range`)
+		check(style.minSeconds < style.maxSeconds, `{name}: flight times`)
+	end
 	for _, key in { "heatLimit", "majorAtOnce", "gapSeconds", "budgetMultiplier" } do
 		check(#Tuning.Chaos[key] == 4, `Chaos.{key} covers 1 to 4 players`)
 	end
