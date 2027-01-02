@@ -34,4 +34,10 @@ if partyRules then
 	passed += require(script.Parent.BoardSpec)(require(boardRules), require(Shared.LevelCatalog))
 end
 
+-- The clinic try-out has its own place too.
+local clinic = ReplicatedStorage:FindFirstChild("Clinic")
+if clinic then
+	passed += require(script.Parent.ClinicSpec)(require(clinic.ClinicRules), require(clinic.Layout), require(clinic.Ward), require(ReplicatedStorage.SharedClient.ThrowRules))
+end
+
 print(`[Tests] {passed} checks passed`)
