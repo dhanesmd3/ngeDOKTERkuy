@@ -11,6 +11,7 @@ export type Target = {
 	position: Vector3, -- where the thing must arrive, already led for moving targets
 	isFriend: boolean,
 	key: Instance, -- the friend's Player, or the bed or machine
+	edge: number?, -- from `position` to the edge of a big target; the reach counts to there
 }
 
 local FLAT = Vector3.new(1, 0, 1)
@@ -31,7 +32,7 @@ function ThrowRules.pick(from: Vector3, facing: Vector3, targets: { Target }): T
 	local bestScore = math.huge
 	for _, target in targets do
 		local offset = (target.position - from) * FLAT
-		local distance = offset.Magnitude
+		local distance = offset.Magnitude - (target.edge or 0)
 		if distance >= numbers.minRange and distance <= numbers.maxRange then
 			local angle = math.deg(math.acos(math.clamp(offset.Unit:Dot(facing), -1, 1)))
 			local score = angle - (if target.isFriend then numbers.friendBiasDegrees else 0)
