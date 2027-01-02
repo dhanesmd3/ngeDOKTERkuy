@@ -87,7 +87,7 @@ Bentuk, ikon, dan nama ikut [Mesin](../01-Desain/Mesin.md).
 | 1 Blue | `#4D7CFF` | `#2F55C9` | Polos |
 | 2 Orange | `#FF8A1C` | `#C85F00` | Satu garis tengah |
 | 3 Pink | `#E84393` | `#A81E63` | Titik besar |
-| 4 Purple | `#9A62D8` | `#6D3FA8` | Silang |
+| 4 Purple | `#9A62D8` | `#6D3FA8` | Cincin |
 
 - Tiap dokter punya **cincin lantai** warna timnya, jari-jari 1,4 stud. Cincin pemain sendiri berisi panah arah hadap.
 - Hijau tidak dipakai sebagai warna tim karena berarti "berhasil".

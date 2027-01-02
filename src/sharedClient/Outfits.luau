@@ -2,8 +2,14 @@
 -- What a doctor wears: a color for the scrubs and a hat, put over the player's own avatar.
 -- Used in the Lobby and the Hospital. Ids are saved in PlayerProfile.equipped, so never rename one.
 -- Docs: docs/01-Desain/Lobby.md §7. Colors: docs/04-Seni/Art-Bible.md §3.
+-- The clothes are Blender models. Until Meshes has loaded them, the same clothes are drawn with parts.
 
-export type Suit = { id: string, color: Color3, cap: Color3, pattern: "Plain" | "Stripe" | "Dots" | "Cross" }
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Assets = require(ReplicatedStorage.Shared.Assets)
+local Meshes = require(script.Parent.Meshes)
+
+export type Suit = { id: string, color: Color3, cap: Color3, pattern: "Plain" | "Stripe" | "Dots" | "Ring" }
 
 type Piece = { shape: "Box" | "Rod" | "Egg", paint: string, at: Vector3, size: Vector3, turn: CFrame, to: Vector3? }
 
@@ -190,10 +196,35 @@ local PATTERNS: { [string]: { Piece } } = {
 		egg("cream", v(0.2165, 0.43, -0.125), v(0.32, 0.16, 0.32), v(-8.5, 0, -15)),
 		egg("cream", v(-0.2165, 0.43, -0.125), v(0.32, 0.16, 0.32), v(-8.5, 0, 15)),
 	},
-	Cross = {
-		egg("cream", v(0, 0, 0), v(0.42, 1.13, 1.05), v(0, 45, 0)),
-		egg("cream", v(0, 0, 0), v(0.42, 1.13, 1.05), v(0, -45, 0)),
+	-- A cap-colored ball covers the middle of the cream one: only a ring stays visible.
+	Ring = {
+		egg("cream", v(0, 0, 0), v(0.92, 1.1, 0.92)),
+		egg("cap", v(0, 0, 0), v(0.77, 1.16, 0.77)),
 	},
+}
+
+-- The models. `middle` is the middle of the body part in the model's own space; hats start at the top of the head.
+-- Imported models look to -Z, like characters. Left and right limbs share one symmetric model.
+type Model3D = { mesh: string, tinted: boolean }
+type Cloth = { middle: Vector3, models: { Model3D } }
+local function tinted(mesh: string): Model3D
+	return { mesh = mesh, tinted = true }
+end
+local function fixed(mesh: string): Model3D
+	return { mesh = mesh, tinted = false }
+end
+local SUIT_MODELS: { [string]: Cloth } = {
+	Chest = { middle = v(0, 0, 0), models = { tinted("Wear_DoctorSuit"), fixed("Wear_DoctorSuit_Details") } },
+	Waist = { middle = v(0, -1, 0), models = { tinted("Wear_DoctorSuit_Waist"), fixed("Wear_DoctorSuit_Bow") } },
+	Sleeve = { middle = v(-1.5, 0.169, 0), models = { tinted("Wear_DoctorSuit_Sleeve") } },
+	Thigh = { middle = v(-0.5, -1.52, 0), models = { tinted("Wear_DoctorSuit_Thigh") } },
+	Shin = { middle = v(-0.5, -2.17, 0), models = { tinted("Wear_DoctorSuit_Shin") } },
+	Shoe = { middle = v(-0.5, -2.76, 0), models = { tinted("Wear_DoctorSuit_Shoe"), fixed("Wear_DoctorSuit_Toe") } },
+}
+local HAT_MODELS: { [string]: { Model3D } } = {
+	ScrubCap = { tinted("Wear_ScrubCap") },
+	HeadMirror = { tinted("Wear_HeadMirror"), fixed("Wear_HeadMirror_Details") },
+	TallCap = { tinted("Wear_TallCap"), fixed("Wear_TallCap_Details") },
 }
 
 local Outfits = {}
@@ -203,7 +234,7 @@ Outfits.suits = {
 	{ id = "Blue", color = Color3.fromHex("#4D7CFF"), cap = Color3.fromHex("#2F55C9"), pattern = "Plain" },
 	{ id = "Orange", color = Color3.fromHex("#FF8A1C"), cap = Color3.fromHex("#C85F00"), pattern = "Stripe" },
 	{ id = "Pink", color = Color3.fromHex("#E84393"), cap = Color3.fromHex("#A81E63"), pattern = "Dots" },
-	{ id = "Purple", color = Color3.fromHex("#9A62D8"), cap = Color3.fromHex("#6D3FA8"), pattern = "Cross" },
+	{ id = "Purple", color = Color3.fromHex("#9A62D8"), cap = Color3.fromHex("#6D3FA8"), pattern = "Ring" },
 } :: { Suit }
 Outfits.hats = { "ScrubCap", "HeadMirror", "TallCap" }
 
@@ -226,6 +257,45 @@ end
 -- For players who never chose: spread over the four colors.
 function Outfits.default(userId: number): { Suit: string, Hat: string }
 	return { Suit = Outfits.suits[userId % #Outfits.suits + 1].id, Hat = Outfits.hats[1] }
+end
+
+local function join(outfit: Model, to: BasePart, part: BasePart, at: CFrame)
+	part.CanCollide, part.CanTouch, part.CanQuery = false, false, false
+	part.Anchored = false
+	part.Massless = true
+	part.CastShadow = false
+	local weld = Instance.new("Weld")
+	weld.Part0, weld.Part1 = to, part
+	weld.C0 = at
+	weld.Parent = part
+	part.Parent = outfit
+end
+
+local function attachModel(outfit: Model, to: BasePart, model: Model3D, middle: Vector3, origin: Vector3, scale: Vector3, suit: Suit)
+	local asset = Assets.meshes[model.mesh]
+	local part = Meshes.copy(model.mesh)
+	part.Size = asset.size * scale
+	part.Color = if model.tinted then suit.color else Color3.new(1, 1, 1)
+	join(outfit, to, part, CFrame.new(origin + (asset.offset - middle) * scale))
+end
+
+-- All or nothing: a suit with one sleeve missing is worse than the drawn one.
+local function allLoaded(models: { Model3D }): boolean
+	for _, model in models do
+		if not Meshes.has(model.mesh) then
+			return false
+		end
+	end
+	return true
+end
+
+local function suitLoaded(): boolean
+	for _, cloth in SUIT_MODELS do
+		if not allLoaded(cloth.models) then
+			return false
+		end
+	end
+	return true
 end
 
 -- Puts one piece on a body part. `origin` is the piece's zero point in that part, `scale` stretches the drawing.
@@ -256,19 +326,12 @@ local function attach(outfit: Model, to: BasePart, piece: Piece, origin: Vector3
 		elseif piece.paint == "cap" then suit.cap
 		else PAINT[piece.paint]
 	part.Material = Enum.Material.SmoothPlastic
-	part.CanCollide, part.CanTouch, part.CanQuery = false, false, false
-	part.Massless = true
-	part.CastShadow = false
 	if piece.shape == "Egg" then
 		local mesh = Instance.new("SpecialMesh")
 		mesh.MeshType = Enum.MeshType.Sphere
 		mesh.Parent = part
 	end
-	local weld = Instance.new("Weld")
-	weld.Part0, weld.Part1 = to, part
-	weld.C0 = turn + (origin + at)
-	weld.Parent = part
-	part.Parent = outfit
+	join(outfit, to, part, turn + (origin + at))
 end
 
 local function addHat(outfit: Model, head: BasePart, suit: Suit, hat: string)
@@ -277,6 +340,16 @@ local function addHat(outfit: Model, head: BasePart, suit: Suit, hat: string)
 	-- An R6 head is a part 2 wide that only shows a mesh of 1.25.
 	local width = math.max(head.Size.Z, math.min(head.Size.X, head.Size.Z * 1.25))
 	local scale = Vector3.one * (width / HEAD_WIDTH)
+	local models = table.clone(HAT_MODELS[hat])
+	if suit.pattern ~= "Plain" then
+		table.insert(models, fixed(`Wear_{hat}_{suit.pattern}`))
+	end
+	if allLoaded(models) then
+		for _, model in models do
+			attachModel(outfit, head, model, Vector3.zero, top, scale, suit)
+		end
+		return
+	end
 	local dome = DOMES[hat]
 	attach(outfit, head, dome, top, scale, suit)
 	for _, piece in HATS[hat] do
@@ -298,6 +371,7 @@ function Outfits.wear(character: Model, suitId: string, hat: string)
 	local outfit = Instance.new("Model")
 	outfit.Name = "DoctorOutfit"
 
+	local withModels = suitLoaded()
 	for _, place in FITS do
 		local limb = character:FindFirstChild(place.limb)
 		if limb and limb:IsA("BasePart") then
@@ -307,8 +381,15 @@ function Outfits.wear(character: Model, suitId: string, hat: string)
 				origin -= Vector3.new(0, (scale.Y - SHOE_STRETCH) * BODY_SIZE.Shoe.Y / 2, 0)
 				scale = Vector3.new(scale.X, SHOE_STRETCH, scale.Z)
 			end
-			for _, piece in BODY[place.cloth] do
-				attach(outfit, limb, piece, origin, scale, suit)
+			if withModels then
+				local cloth = SUIT_MODELS[place.cloth]
+				for _, model in cloth.models do
+					attachModel(outfit, limb, model, cloth.middle, origin, scale, suit)
+				end
+			else
+				for _, piece in BODY[place.cloth] do
+					attach(outfit, limb, piece, origin, scale, suit)
+				end
 			end
 		end
 	end

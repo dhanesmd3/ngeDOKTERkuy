@@ -29,6 +29,22 @@ BUDGET = {
     "Map": (40000, 40),
     "Lobby": (15000, 40),
 }
+# Budget for one file that needs another number than its kind: seen from close by in the Lobby, or many small copies.
+BUDGET_FOR = {
+    "Wear_DoctorSuit": 2600,
+    **dict.fromkeys(("Item_DollSleepy", "Item_DollLaugh", "Item_DollBrave", "Item_DollCool", "Item_DollBunny", "Item_DollGrumpy"), 1600),
+    "Lobby_WardBed": 2200,
+    "Lobby_BounceBed": 2800,
+    "Lobby_Bassinet": 700,
+    "Lobby_Ambulance": 7000,
+    "Lobby_AmbulanceSmall": 2500,
+    "Lobby_HeartMascot": 3200,
+    "Lobby_Teddy": 1800,
+    "Lobby_Wheelchair": 2600,
+    "Lobby_Helicopter": 3500,
+    "Lobby_Entrance": 9000,
+    "Lobby_Tower": 9000,
+}
 SAFE_NAME = r"[A-Z][A-Za-z0-9]*"
 
 
@@ -58,6 +74,7 @@ def check(name):
     """Mengembalikan (daftar objek, jumlah segitiga, ukuran). Berhenti dengan semua masalah sekaligus."""
     kind = asset_type(name)
     budget, max_height = BUDGET[kind]
+    budget = BUDGET_FOR.get(name, budget)
     bad = []
     units = bpy.context.scene.unit_settings
     if units.system != "NONE" or abs(units.scale_length - 1) > 1e-6:
@@ -120,7 +137,7 @@ def check(name):
 
     size = [h - l for h, l in zip(high, low)]
     if total > budget:
-        bad.append(f"total {total} segitiga, anggaran {kind} {budget}.")
+        bad.append(f"total {total} segitiga, anggaran {name if name in BUDGET_FOR else kind} {budget}.")
     if max(size) > MAX_STUDS:
         bad.append(f"sisi terpanjang {max(size):.0f} stud, batas {MAX_STUDS}. Kemungkinan satuannya salah.")
     if size[2] > max_height:

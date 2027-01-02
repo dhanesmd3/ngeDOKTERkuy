@@ -106,6 +106,8 @@ Batas Roblox: **20.000 segitiga per mesh** ([Specifications](https://create.robl
 | `Map_` | 40.000, dibagi beberapa mesh | 40 |
 | `Lobby_` | 15.000 | 40 |
 
+Berkas yang butuh angka lain, misalnya `Lobby_Ambulance` 7.000 atau `Wear_DoctorSuit` 2.600, tercatat di `BUDGET_FOR` pada skrip yang sama.
+
 Greybox sekarang memakai 996 sampai 2.400. Target seluruh layar ada di [Performa](../03-Teknis/Performa.md).
 
 Cara menghemat: silinder 16 sampai 24 sisi, sudut tumpul 1 sampai 2 segmen, jangan memodel sisi belakang dan bawah.
@@ -127,11 +129,15 @@ Dikerjakan sekali sebelum mesin pertama diimpor. Ulangi kalau versi Blender atau
 | `Size` | 4, 4, 4 | Coba **Scale Unit** lain di jendela impor. Tulis pilihan yang benar di tabel §7 |
 | `Orientation` | 0, 0, 0 | Catat putarannya. Perbaiki di setelan ekspor, jangan per mesin |
 | Sisi atas | hijau | Periksa World Up |
-| Sisi kuning (depan) | menghadap +Z | Periksa World Forward |
-| Sisi biru | menghadap +X | Hasil tercermin. Berhenti dan perbaiki setelan ekspor |
+| Sisi kuning (depan) | menghadap −Z | Periksa World Forward |
+| Sisi biru | menghadap −X | Hasil tercermin. Berhenti dan perbaiki setelan ekspor |
 | Warna | sama dengan palet | Setel `Color` ke putih, lalu bandingkan dengan Part berwarna `#FFD23F` |
 
-4. Tulis hasil dan tanggalnya di sini. Status sekarang: **belum dicoba di Studio**.
+4. Tulis hasil dan tanggalnya di sini.
+
+**Hasil 1 Januari 2027** (Blender 5.3, setelan §7): `Size` 4, 4, 4 dan `Orientation` 0, 0, 0. Warna dan ukuran 57 mesh Lobby cocok.
+
+**Model berputar setengah lingkaran saat diimpor.** Depan model (−Y di Blender) menjadi −Z di Roblox, sama dengan arah hadap karakter. `read-import.mjs` sudah membalik X dan Z pada `offset`, dan memeriksa arah impor dari letak mesh di dalam satu aset.
 
 ## 7. Impor ke Studio
 
@@ -158,6 +164,24 @@ Mengimpor dan mengunggah dilakukan orang, bukan Claude. Arti tiap setelan ada di
 6. Hapus model hasil impor dari Workspace.
 
 **Creator salah = kerja ulang.** Aset milik akun pribadi bisa gagal dimuat di game milik Group.
+
+**Aset baru hanya boleh dipakai game yang diberi izin.** Menurut halaman 3D Importer, impor dari place yang sudah disimpan atau diterbitkan, dengan **Add to Workspace** nyala, sekaligus memberi izin ke game itu.
+
+### Banyak model sekali impor
+
+Sudah dipakai untuk 21 model Lobby, 1 Januari 2027, memakai akun pribadi Dhanes untuk tes. Impor ulang setelah Group ada.
+
+1. Gabungkan. Semua mesh tetap terpisah:
+
+```powershell
+& $blender --background --factory-startup --python-exit-code 1 --python tools/blender/pack_import.py -- Lobby_Pack Lobby_WardBed Lobby_Bassinet
+```
+
+2. Impor `build/impor/Lobby_Pack.fbx` dengan setelan di atas.
+3. Di Explorer, klik kanan model hasilnya > **Save to File**, simpan sebagai `build/impor/hasil.rbxm`.
+4. Jalankan `node tools/read-import.mjs build/impor/hasil.rbxm`. Skrip mencocokkan nama, ukuran, dan arah, lalu menulis baris `Assets.luau` ke `build/impor/assets-lines.luau`. Tidak perlu menyalin ID satu per satu.
+
+Tanpa menyimpan berkas: jalankan isi `tools/read-import.luau` di Studio, simpan hasil cetaknya sebagai `build/impor/hasil.txt`, lalu berikan berkas itu ke `read-import.mjs`.
 
 Kenapa FBX, bukan GLB: halaman resmi [Export requirements](https://create.roblox.com/docs/art/modeling/export-requirements) memberi langkah lengkap FBX dari Blender. `export_asset.py` mengikutinya: FBX Unit Scale, Path Mode Copy + Embed Textures, tanpa Leaf Bones, tanpa Bake Animation.
 
@@ -199,17 +223,22 @@ ExitDoor_LeafL = { id = "", size = Vector3.new(3.3, 4.7, 0.7), offset = Vector3.
 
 - `id`: `rbxassetid://…` dari langkah impor.
 - `size`: ukuran benar dalam stud. Dipasang ke `MeshPart.Size`, jadi mesh tetap pas walau importir mengubah skalanya.
-- `offset`: jarak dari pivot ke tengah mesh. `MeshPart` berpusat di tengah kotaknya sendiri.
+- `offset`: jarak dari pivot ke tengah mesh, setelah X dan Z dibalik (§6). Baris dari `export_asset.py` belum dibalik, jadi pakai baris dari `read-import.mjs`.
+  `MeshPart` berpusat di tengah kotaknya sendiri.
 
-Contoh pemakaian, belum dijalankan di Studio:
+Pemuatnya sudah ada: `src/sharedClient/Meshes.luau`. Server memanggil `Meshes.load()` lalu `Meshes.dress(map)` satu kali. Map memberi tahu apa yang diganti lewat atribut di Part:
 
-```lua
-local part = AssetService:CreateMeshPartAsync(Content.fromUri(entry.id))
-part.Size = entry.size
-part.Color = Color3.new(1, 1, 1)
-part.CFrame = slot:GetPivot() * CFrame.new(entry.offset)
-part.Anchored, part.CanCollide, part.CanQuery = true, false, false
-```
+| Atribut | Arti |
+|---|---|
+| `Mesh` | Part tak terlihat ini diganti mesh dengan nama tersebut. Ukuran, letak, dan warna ikut Part ini |
+| `For` | Kelompoknya, misalnya `Dolls` |
+| `Old` | Bentuk lama yang hilang kalau kelompok itu lengkap. Yang padat tetap ada, tak terlihat |
+| `Keep` | Bentuk lama ini tetap ada, tak terlihat, karena dipakai skrip |
+| `Show` | Bagian yang baru terlihat kalau kelompok itu lengkap |
+
+Satu kelompok hanya berganti kalau semua mesh-nya berhasil dimuat. Kalau ID kosong atau gagal dimuat, bentuk lama tetap tampil. Baju dan topi memakai aturan yang sama di `Outfits.luau`.
+
+Sudah dicoba di Studio dengan 21 model Lobby. `RenderFidelity` Performance tidak mengurangi jumlah segitiga. Yang mahal justru Part bulat: bola 432 segitiga, tabung 84, balok 12.
 
 Tabrakan memakai Part kotak di map. Mesh hanya tampilan. `src/shared/` milik bersama, jadi perubahan `Assets.luau` masuk lewat PR kecil tersendiri.
 
