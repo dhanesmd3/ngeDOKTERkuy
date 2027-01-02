@@ -21,3 +21,4 @@ Yang berstatus **Diusulkan** ditulis dari hasil riset dan harus disahkan Dhanes 
 | [ADR-0011](ADR-0011.md) | Wilayah kerja per folder | Diusulkan |
 | [ADR-0012](ADR-0012.md) | Kerja sama tanpa chat | Diusulkan |
 | [ADR-0013](ADR-0013.md) | Tidak ada darah merah | Diusulkan |
+| [ADR-0014](ADR-0014.md) | Satu orang memegang tampilan satu tema | Diusulkan, menunggu Alek |
