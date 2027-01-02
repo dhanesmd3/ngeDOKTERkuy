@@ -13,7 +13,8 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 - Dari D-03, untuk `src/hospital/server/init.server.luau`: panggil `PlayerData.start()` tepat setelah `Net.start("Hospital")`. Saat ronde selesai, panggil `PlayerData.recordResult(player, result)` untuk tiap pemain yang berhak. Balasannya `nil` berarti tidak tersimpan, dan pemain itu perlu diberi tahu. Cara pakainya di [Data Pemain §2](../03-Teknis/Data-Pemain.md#2-pintu-masuk).
 - Dari D-07, untuk A-08: saat pemain pulang ke Lobby, sertakan `TeleportData` yang sama seperti saat mereka datang ([Jaringan §8](../03-Teknis/Jaringan.md#8-teleport)). Lobby memakainya untuk sambutan, bintang yang terbang, dan tombol "Party up again".
 - Dari D-09, untuk A-03: rumus lempar sudah ada di `src/sharedClient/ThrowRules.luau` (bantuan bidik, lengkung, perkiraan teman yang berlari). Tolong pakai yang itu supaya lemparan di level sama dengan di pojok lempar. Kalau angkanya perlu diubah, ubah di `Tuning.Throw`.
-- Dari D-09, untuk A-03, 1 Januari 2027: barang sekarang punya dua gaya lempar di `Tuning.Throw.styles` (angka `item` yang lama tidak dipakai lagi dan boleh dihapus setelah cabang ini digabung), dan jatuhnya dihitung `Tumble.run(start, world)`. Contoh pemakaiannya di `src/lobby/server/Practice.luau` dan `src/lobby/client/DollView.luau`. Angka pasien tidak berubah.
+- Dari D-09, untuk A-03, 1 Januari 2027: barang sekarang punya dua gaya lempar di `Tuning.Throw.styles` (angka `item` yang lama tidak dipakai lagi dan boleh dihapus setelah cabang ini digabung), dan jatuhnya dihitung `Tumble.run(start, world)`. Contoh pemakaiannya di `src/lobby/server/Practice.luau` dan `src/sharedClient/ThrownView.luau`. Angka pasien tidak berubah.
+- Dari D-25, 2 Januari 2027: tolong baca [ADR-0014](../07-Keputusan/ADR-0014.md). Usulannya, satu orang memegang tampilan satu tema: Dhanes klinik, Alek rumah sakit kota dan kapal. Isi level tidak berpindah. Kalau setuju, L01 sampai L03 memakai set ruangan klinik dari D-25, jadi dinding dan hiasannya tidak perlu dibuat lagi di A-12. Ada juga klinik uji yang bisa dimainkan (`src/clinic`). Kodenya boleh dipakai sebagai contoh untuk A-02 sampai A-05, tapi tidak wajib. Tiga botol (`Item_PotionBlue`, `Yellow`, `Pink`) ikut dibuat untuk klinik uji itu. Silakan dipakai atau diganti.
 - Dari D-09, untuk A-02 atau A-05: pasang baju di Hospital dengan `Outfits.wear(character, suit, hat)`, memakai `equipped.Suit` dan `equipped.Hat` dari `PlayerData`, atau `Outfits.default(userId)` kalau kosong. Kalau dua dokter memilih warna yang sama, beri salah satunya warna lain untuk ronde itu.
 
 ## M0 Fondasi
@@ -106,6 +107,15 @@ Tulis file `.blend` / `.rbxm` di sini sebelum membukanya, hapus setelah selesai.
 | Orang baru menyelesaikan L01 tanpa dijelaskan | Belum bisa dicoba | A-06, A-07, A-09, lalu satu orang yang belum pernah main |
 | Bintang tersimpan dan L02 terbuka setelah L01 | Sisi Lobby lolos dengan data Studio | A-10, dan DataStore sungguhan di experience uji |
 | Minimal 5 orang luar mencoba | Belum ada | Semua baris di atas |
+
+### [~] D-25 Set ruangan klinik
+- **Tunggu:** tidak ada. Pemakaiannya di L01 sampai L03 menunggu Alek menyetujui [ADR-0014](../07-Keputusan/ADR-0014.md).
+- **Wilayah:** `tools/blender/clinic/`, `assets/blender/Map_Clinic*`, `assets/blender/Prop_Clinic*`, `assets/models/` untuk nama yang sama, `src/clinic/`, `clinic.project.json`
+- **Baca dulu:** [Art Bible](../04-Seni/Art-Bible.md), [Pipeline Blender §14](../04-Seni/Pipeline-Blender.md#14-set-ruangan)
+- **Kerjakan:** lantai, dinding, jendela, pintu datang, pagar depan, meja penghalang, kursi tunggu, dan hiasan yang dipakai L01 sampai L05.
+- **Tidak termasuk:** mesin, denah level, jalur troli, kios pasar, dan bay ambulans.
+- **Coba:** susunan L01 dan L02 dari set ini terbaca di layar HP, dan mesin tetap lebih menonjol dari ruangannya.
+- **Hasil sementara:** 14 potongan bangunan dan 9 hiasan jadi di Blender, lalu disusun jadi klinik uji yang bisa dimainkan di Studio dengan alur L01. Dicoba di satu jendela Studio dengan dokter yang digerakkan skrip: satu giliran penuh (6 pasien pulang, 6 dari 6 lemparan botol masuk), botol salah ditolak, pasien yang kehabisan sabar pergi, dan main lagi. Tampilan HP baru lewat layar tiruan. Belum: dicoba Dhanes, dua pemain sungguhan, HP sungguhan, dan impor model ke akun (paketnya `build/impor/Clinic_Pack.fbx`, dibuat dengan `pack_import.py`). Ambang bintangnya kemungkinan terlalu mudah selama pemeriksaan cuma menunggu: satu dokter skrip dapat 367, sedangkan tiga bintang butuh 190.
 
 ## M2 Bab 1 tamat
 

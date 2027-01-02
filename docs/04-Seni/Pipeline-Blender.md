@@ -302,3 +302,20 @@ MCP Blender adalah pilihan tambahan dan **belum dipasang**. Ia menjalankan kode 
 | titik terendah harus 0 | Naikkan atau turunkan mesh sampai menyentuh lantai. Hiasan gantung boleh di atas 0 |
 
 Angka anggaran diubah di `BUDGET` pada `export_asset.py`, sekaligus di tabel §5.
+
+## 14. Set ruangan
+
+Satu tema = satu set potongan yang disusun ulang di tiap level. Klinik ada di `tools/blender/clinic/`: `room.py` membuat bangunan, `decor.py` membuat hiasan.
+
+- **Dinding:** titik nol di tengah bawah sisi yang menghadap ruangan. Badannya di luar lantai 64 × 40, jadi petak denah tidak berkurang. Lebar 8 dan 4 stud, sama dengan 4 dan 2 petak.
+- **Hiasan dinding:** titik nolnya juga di garis lantai dinding. Taruh di titik yang sama dengan dinding, tingginya sudah benar. Khusus dinding belakang, kecuali tanaman, kotak bunga, dan kursi.
+- **Meja penghalang:** potongan lurus 4 stud boleh ditarik sedikit supaya pas, sekitar 3,3 sampai 4,4. Ujungnya 1 stud, sikunya 4 × 4. Ujung yang menempel dinding tidak perlu penutup.
+- **Pintu datang** selebar 4, pas untuk baris 17 sampai 18 di L01 sampai L04. Di L05 pintunya 3 petak (baris 15 sampai 17), jadi butuh potongan sendiri.
+
+Melihat satu ruangan utuh dengan kamera game:
+
+```powershell
+& $blender --background --factory-startup --python-exit-code 1 --python tools/blender/clinic/room_shot.py -- L01 game L02 phone
+```
+
+Gambarnya masuk `build/blender/klinik/`. Susunan L01 dan L02 di situ contoh mengikuti dokumen level, bukan map yang dipakai game.

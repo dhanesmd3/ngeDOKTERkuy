@@ -59,6 +59,23 @@ Kalau menambah Part ke Lobby, ingat harganya. Taksiran dari pengukuran di Studio
 
 ## Bab 1: Clinic
 
+### Set ruangan klinik, dipakai L01 sampai L05
+
+Usulan [ADR-0014](../07-Keputusan/ADR-0014.md), menunggu Alek. Kalau disetujui, set ini menggantikan `Map_L01` sampai `Map_L05` dan `Prop_ClinicDecor` di bawah. Cara menyusunnya ada di [Pipeline Blender §14](Pipeline-Blender.md#14-set-ruangan).
+
+| Nama berkas | Jenis | Isi | Pemilik | Tahap | P | Status |
+|---|---|---|---|---|---|---|
+| `Map_ClinicFloor` | Bangunan | Lantai 64 × 40, ubin krem, tepi mint | Dhanes | M1 | 2 | model jadi, belum diimpor |
+| `Map_ClinicWall`, `Map_ClinicWallHalf`, `Map_ClinicWallWindow` | Bangunan | Dinding belakang setinggi 7, lebar 8, 4, dan 8 berjendela | Dhanes | M1 | 2 | model jadi, belum diimpor |
+| `Map_ClinicSide`, `Map_ClinicSideHalf`, `Map_ClinicSideWindow` | Bangunan | Dinding samping setinggi 5, lebar 8, 4, dan 8 berjendela | Dhanes | M1 | 2 | model jadi, belum diimpor |
+| `Map_ClinicCurb` | Bangunan | Pagar depan setinggi 1, lebar 8 | Dhanes | M1 | 2 | model jadi, belum diimpor |
+| `Map_ClinicPost`, `Map_ClinicPostLow` | Bangunan | Tiang sudut belakang dan depan | Dhanes | M1 | 2 | model jadi, belum diimpor |
+| `Map_ClinicDoor` | Bangunan | Pintu datang pasien, lebar 4, dua daun terpisah yang bisa digeser | Dhanes | M1 | 2 | model jadi, belum diimpor |
+| `Map_ClinicCounter`, `Map_ClinicCounterEnd`, `Map_ClinicCounterCorner` | Bangunan | Meja penghalang `T`, lebar 4, tinggi 2,8: lurus, ujung, siku | Dhanes | M1 | 2 | model jadi, belum diimpor |
+| `Prop_ClinicBench` | Hiasan | Kursi tunggu saling membelakangi, 6 × 4, tinggi 2,5 | Dhanes | M1 | 2 | model jadi, belum diimpor |
+| `Prop_ClinicPlant`, `Prop_ClinicFlowers` | Hiasan | Pot besar untuk sudut, kotak bunga | Dhanes | M1 | 3 | model jadi, belum diimpor |
+| `Prop_ClinicClock`, `Prop_ClinicBoard`, `Prop_ClinicPosters`, `Prop_ClinicGiraffe`, `Prop_ClinicShelf`, `Prop_ClinicFan` | Hiasan | Hiasan dinding belakang. Baling-baling kipas terpisah | Dhanes | M1 | 3 | model jadi, belum diimpor |
+
 ### L01 First Day
 
 | Nama berkas | Jenis | Isi | Pemilik | Tahap | P | Status |
@@ -66,9 +83,9 @@ Kalau menambah Part ke Lobby, ingat harganya. Taksiran dari pengukuran di Studio
 | `Bed` | Mesin | Ranjang | Alek | M1 | 1 | greybox |
 | `PotionCabinet` | Mesin | Lemari tiga pintu, tiap pintu 3 stud | Alek | M1 | 1 | greybox |
 | `ExitDoor` | Mesin | Busur, karpet, dua daun pintu | Alek | M1 | 1 | greybox |
-| `Item_PotionBlue` | Barang | Botol bulat | Alek | M1 | 1 | belum |
-| `Item_PotionYellow` | Barang | Botol kerucut | Alek | M1 | 1 | belum |
-| `Item_PotionPink` | Barang | Botol kotak | Alek | M1 | 1 | belum |
+| `Item_PotionBlue` | Barang | Botol bulat | Alek | M1 | 1 | model jadi (Dhanes, untuk klinik uji), belum diimpor |
+| `Item_PotionYellow` | Barang | Botol kerucut | Alek | M1 | 1 | model jadi (Dhanes, untuk klinik uji), belum diimpor |
+| `Item_PotionPink` | Barang | Botol kotak | Alek | M1 | 1 | model jadi (Dhanes, untuk klinik uji), belum diimpor |
 | `Tool_Stethoscope` | Alat peraga | Menempel di leher dokter saat `Checkup` | Alek | M1 | 3 | belum |
 | `L01.rbxm` di `assets/maps/` | Map | Susunan ruangan | Alek | M1 | 1 | belum |
 | `Map_L01` | Bangunan | Dinding klinik, lis, jendela, pintu datang | Alek | M1 | 2 | belum |

@@ -140,7 +140,6 @@ Pemilik: Dhanes.
 | Client | `WaitScreen`, `PlayButtons` | Layar tunggu saat berangkat; tombol "Play solo" dan "Party up again" |
 | Client | `PadSigns` | Papan kecil di tiap pad dan mahkota pemimpin, dari atribut |
 | Client | `Practice` | Pojok lempar: tombol, garis lemparan, sorotan, papan petunjuk |
-| Client | `DollView` | Boneka di tangan, di udara, dan saat memantul, dengan jejak, debu, dan bayangan |
 | Client | `Scenery` | Suasana halaman: tulisan papan nama, baling-baling, lampu ambulans, ranjang trampolin. Dibaca dari atribut Part di `Lobby.rbxm` |
 
 Modul di `src/sharedClient` ini dipakai Lobby dan Hospital. Jangan disalin:
@@ -150,7 +149,12 @@ Modul di `src/sharedClient` ini dipakai Lobby dan Hospital. Jangan disalin:
 | `ThrowRules` | Memilih sasaran dan menghitung lemparan, sebagai fungsi murni. Hospital memakainya untuk `Aim` dan `Flight` (A-03) |
 | `Tumble` | Jalan benda yang dilempar sampai diam: terbang, memantul, terguling. Fungsi murni, dipakai server dan client |
 | `ThrowPoses`, `DoctorMotion` | Pose membawa, melempar, dan menangkap, lalu memasangnya ke badan di atas animasi jalan. Client saja |
+| `ThrowAim` | Tombol lempar di layar pemain sendiri: ayunan, garis lemparan, lingkaran sasaran. Client saja |
+| `ThrownView` | Benda di tangan, di udara, dan saat memantul, dengan jejak, debu, dan bayangan. Client saja |
+| `Pops` | Tulisan dan kertas warna yang melompat sebentar di dalam dunia. Client saja |
 | `Outfits` | Daftar baju dan topi, dan memasangnya ke karakter dengan `Outfits.wear(character, suit, hat)` |
+
+**Klinik uji.** `src/clinic` dan `clinic.project.json` adalah place kecil untuk mencoba set ruangan klinik (D-25) dengan alur L01. Ini bukan Hospital: tidak menyimpan apa pun, tanpa Intern, dan pemeriksaannya cuma menunggu sebentar. Hospital yang sebenarnya tetap di `src/hospital`. Modelnya belum diunggah, jadi bentuknya disusun di Studio dari `build/klinik-pratinjau`, yang ditulis `tools/blender/clinic/preview.py`.
 
 `src/sharedServer`: `PlayerData` ([Data Pemain](Data-Pemain.md)), `Purchases` (M4), `Analytics` ([Analytics](Analytics.md)).
 
