@@ -15,7 +15,8 @@ export type Box = {
 	offset: ((seconds: number) -> Vector3)?, -- a box that moves, seconds after the throw
 }
 export type World = { floor: number, low: Vector3, high: Vector3, boxes: { Box } }
-export type Start = { cframe: CFrame, velocity: Vector3, spin: Vector3 } -- spin: world axis, radians per second
+-- spin: world axis, radians per second. scale: 1 = a practice doll.
+export type Start = { cframe: CFrame, velocity: Vector3, spin: Vector3, scale: number? }
 export type Hit = { at: number, speed: number, position: Vector3, on: string } -- on: "Floor", "Wall" or a box name
 export type Path = { frames: { CFrame }, hits: { Hit }, seconds: number, on: string }
 
@@ -74,7 +75,9 @@ end
 function Tumble.run(start: Start, world: World, limit: number?): Path
 	local gravity, fall = Tuning.Throw.gravity, Tuning.Throw.fall
 	local turn = start.cframe.Rotation
-	local middle = start.cframe * MIDDLE
+	local scale = start.scale or 1
+	local heart, reach, ease = MIDDLE * scale, REACH * scale, EASE / (scale * scale)
+	local middle = start.cframe * heart
 	local velocity, spin = start.velocity, start.spin
 	local frames: { CFrame }, hits: { Hit } = { start.cframe }, {}
 	local still, on = 0, "Floor"
@@ -97,7 +100,7 @@ function Tumble.run(start: Start, world: World, limit: number?): Path
 				local now = box.offset(time)
 				where, moving = where + now, (now - box.offset(time - STEP)) / STEP
 			end
-			if (middle - where.Position).Magnitude < box.size.Magnitude / 2 + REACH then
+			if (middle - where.Position).Magnitude < box.size.Magnitude / 2 + reach then
 				table.insert(near, { box = box, where = where, moving = moving })
 			end
 		end
@@ -105,27 +108,27 @@ function Tumble.run(start: Start, world: World, limit: number?): Path
 		local touched, soft, carried = false, false, Vector3.zero
 		local push = Vector3.zero
 		for _, ball in BALLS do
-			local center = middle + turn * ball.at
+			local center, radius = middle + turn * (ball.at * scale), ball.radius * scale
 			local touches: { Touch } = {}
 			local function plane(normal: Vector3, depth: number, name: string)
 				if depth > 0 then
 					table.insert(touches, { normal = normal, depth = depth, on = name, soft = false, moving = Vector3.zero })
 				end
 			end
-			plane(Vector3.yAxis, world.floor + ball.radius - center.Y, "Floor")
-			plane(Vector3.xAxis, world.low.X + ball.radius - center.X, "Wall")
-			plane(-Vector3.xAxis, center.X + ball.radius - world.high.X, "Wall")
-			plane(Vector3.zAxis, world.low.Z + ball.radius - center.Z, "Wall")
-			plane(-Vector3.zAxis, center.Z + ball.radius - world.high.Z, "Wall")
+			plane(Vector3.yAxis, world.floor + radius - center.Y, "Floor")
+			plane(Vector3.xAxis, world.low.X + radius - center.X, "Wall")
+			plane(-Vector3.xAxis, center.X + radius - world.high.X, "Wall")
+			plane(Vector3.zAxis, world.low.Z + radius - center.Z, "Wall")
+			plane(-Vector3.zAxis, center.Z + radius - world.high.Z, "Wall")
 			for _, thing in near do
-				local touch = touchBox(thing.box, center, ball.radius, thing.where, thing.moving)
+				local touch = touchBox(thing.box, center, radius, thing.where, thing.moving)
 				if touch then
 					table.insert(touches, touch)
 				end
 			end
 			for _, touch in touches do
 				local normal = touch.normal
-				local arm = center - normal * ball.radius - middle
+				local arm = center - normal * radius - middle
 				local speed = velocity + spin:Cross(arm) - touch.moving
 				local into = -speed:Dot(normal)
 				touched = true
@@ -138,7 +141,7 @@ function Tumble.run(start: Start, world: World, limit: number?): Path
 				end
 				if into > 0 then
 					local function resist(direction: Vector3): (number, Vector3)
-						local twist = turn:VectorToObjectSpace(arm:Cross(direction)) * EASE
+						local twist = turn:VectorToObjectSpace(arm:Cross(direction)) * ease
 						local world_ = turn:VectorToWorldSpace(twist)
 						return 1 + world_:Cross(arm):Dot(direction), world_
 					end
@@ -161,7 +164,7 @@ function Tumble.run(start: Start, world: World, limit: number?): Path
 						local own = velocity - touch.moving
 						velocity = touch.moving + Vector3.new(own.X * keep, own.Y, own.Z * keep)
 						spin *= keep
-						table.insert(hits, { at = time, speed = into, position = center - normal * ball.radius, on = touch.on })
+						table.insert(hits, { at = time, speed = into, position = center - normal * radius, on = touch.on })
 					end
 				end
 			end
@@ -177,7 +180,7 @@ function Tumble.run(start: Start, world: World, limit: number?): Path
 			still = 0
 		end
 		if step % FRAME_STEPS == 0 then
-			table.insert(frames, turn + middle - turn * MIDDLE)
+			table.insert(frames, turn + middle - turn * heart)
 		end
 		if still > REST_SECONDS and carried.Magnitude == 0 then
 			break
