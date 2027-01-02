@@ -21,8 +21,8 @@ Daftar remote yang berlaku ada di `src/shared/Net.luau`. Halaman ini menjelaskan
 | Model mesin | `MachineKey`, `MachineId`, `InUseBy`, `HelpedBy` |
 | Model pad di Lobby | `State`, `LevelId`, `LeaderId`, `Count`, `EndsAt` |
 | `Player` di Lobby | `Departing` (ID level), `DepartingAt`, `ReturnedFrom` (ID level), `PartyAgainUntil` |
-| `Player` di Lobby, pojok lempar dan baju | `Suit`, `Hat`, `Holding` (nama boneka) |
-| Boneka di `Lobby.Practice.Dolls` | `Free`, `FlightFrom`, `FlightVelocity`, `FlightAt` |
+| `Player` di Lobby, pojok lempar dan baju | `Suit`, `Hat`, `Holding` (nama boneka), `ThrowStyle`, `SwingAt`, `CaughtAt` |
+| Boneka di `Lobby.Practice.Dolls` | `Free`, `FlightFrom`, `FlightVelocity`, `FlightSpin`, `FlightRest`, `FlightFor`, `FlightAt` |
 | `Lobby.Practice` | `Catches`, `Moment` (`Catch`, `Bonk`, `Bed`, `Drop`), `MomentPosition`, `MomentAt` |
 | Karakter dokter | `DoctorId`, `BoostUntil`, `KnockedUntil`, `CalledUntil` |
 

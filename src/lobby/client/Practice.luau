@@ -1,6 +1,6 @@
 --!strict
--- The throwing corner on this screen: flying dolls, the moving bed, who will be hit, and the one
--- button that grabs or throws. The server decides everything; this predicts with the same rules.
+-- The throwing corner on this screen: the doctors' arms, the moving bed, who will be hit, and the one
+-- button that grabs or throws. DollView draws the dolls. The server decides everything; this predicts with the same rules.
 -- Docs: docs/01-Desain/Lobby.md §6 and docs/01-Desain/Kontrol-dan-Kamera.md §5.
 
 local ContextActionService = game:GetService("ContextActionService")
@@ -12,6 +12,8 @@ local UserInputService = game:GetService("UserInputService")
 
 local UI = ReplicatedStorage.SharedClient.UI
 local Button = require(UI.Button)
+local DoctorMotion = require(ReplicatedStorage.SharedClient.DoctorMotion)
+local DollView = require(script.Parent.DollView)
 local Icon = require(UI.Icon)
 local KeyHint = require(UI.KeyHint)
 local Net = require(ReplicatedStorage.Shared.Net)
@@ -19,6 +21,7 @@ local PracticeField = require(ReplicatedStorage.Lobby.PracticeField)
 local Scale = require(UI.Scale)
 local Style = require(UI.Style)
 local Text = require(UI.Text)
+local ThrowPoses = require(ReplicatedStorage.SharedClient.ThrowPoses)
 local ThrowRules = require(ReplicatedStorage.SharedClient.ThrowRules)
 local Tuning = require(ReplicatedStorage.Shared.Tuning)
 
@@ -36,8 +39,8 @@ Text.register({
 })
 
 local ARC_DOTS = 9
-local SPIN = 7 -- radians per second
-local DOLL_BOTTOM = 0.7
+local REACH_SECONDS = 0.55 -- a friend puts out the arms this long before the doll arrives
+local STEP_SPEED = 9 -- a small step forward with an overhead throw
 local CONFETTI = 16
 local JUMP_HEIGHT = { phone = 100, tablet = 220 } -- room for Roblox's own jump button
 
@@ -211,6 +214,33 @@ local function nearestDoll(corner: any, root: BasePart, facing: Vector3): Model?
 	return best
 end
 
+-- What this doctor's body should be doing now, and how fast it follows.
+local function poseOf(person: any, corner: any, swingAt: number?, now: number): (ThrowPoses.Pose, number)
+	local style = person:GetAttribute("ThrowStyle")
+	if style and swingAt and now - swingAt < ThrowPoses.swingSeconds(style) then
+		return ThrowPoses.swing(style, now - swingAt), 60
+	end
+	if person:GetAttribute("Holding") then
+		local caughtAt = person:GetAttribute("CaughtAt")
+		if caughtAt and now - caughtAt < ThrowPoses.catchSeconds then
+			return ThrowPoses.caught(now - caughtAt), 60
+		end
+		return ThrowPoses.carry, 16
+	end
+	for _, doll in corner.Dolls:GetChildren() do
+		local startedAt = doll:GetAttribute("FlightAt")
+		if startedAt and doll:GetAttribute("FlightFor") == person.UserId then
+			local root = PracticeField.rootOf(person)
+			local way = doll:GetAttribute("FlightVelocity") * Vector3.new(1, 0, 1)
+			local left = if root then (root.Position - doll.Body.Position):Dot(way.Unit) / way.Magnitude else -1
+			if left > -0.1 and left < REACH_SECONDS then
+				return ThrowPoses.reach, 16
+			end
+		end
+	end
+	return ThrowPoses.none, 9
+end
+
 function Practice.start()
 	local me = Players.LocalPlayer
 	local corner: any = workspace:WaitForChild("Lobby"):WaitForChild("Practice")
@@ -240,33 +270,52 @@ function Practice.start()
 
 	local facing = Vector3.zAxis
 	local near: Model? = nil
+	local mySwingAt: number? = nil -- shown at once, before the server answers
+	local turning: { way: Vector3, endsAt: number, humanoid: Humanoid }? = nil
+
+	local function swing(root: BasePart)
+		local now = workspace:GetServerTimeNow()
+		local style = me:GetAttribute("ThrowStyle")
+		local windup = Tuning.Throw.styles[style].windup
+		local plan = PracticeField.plan(me, root, facing, style, now + windup)
+		local way = ThrowRules.flat(plan.place - root.Position) or facing
+		local humanoid = (root.Parent :: Model):FindFirstChildOfClass("Humanoid") :: Humanoid
+		mySwingAt = now
+		turning = { way = way, endsAt = now + windup + 0.15, humanoid = humanoid }
+		if style == "Over" then
+			task.delay(windup, function()
+				root.AssemblyLinearVelocity += way * STEP_SPEED
+			end)
+		end
+		Net.get("Throw"):FireServer({ facing = facing })
+	end
+	local function swinging(now: number): boolean
+		return mySwingAt ~= nil and now - mySwingAt < Tuning.Throw.styles[me:GetAttribute("ThrowStyle")].windup + 0.3
+	end
 	local function press()
+		local root = PracticeField.rootOf(me)
 		if me:GetAttribute("Holding") then
-			Net.get("Throw"):FireServer({ facing = facing })
+			if root and not swinging(workspace:GetServerTimeNow()) then
+				swing(root)
+			end
 		elseif near then
 			Net.get("Act"):FireServer({ facing = facing, targetId = near.Name })
 		end
 	end
 
 	local function preview(root: BasePart?, now: number)
-		local holding = root ~= nil and me:GetAttribute("Holding") ~= nil
+		local holding = root ~= nil and me:GetAttribute("Holding") ~= nil and not swinging(now)
 		local target: ThrowRules.Target? = nil
 		if root and holding then
-			local from = PracticeField.clamp(PracticeField.releasePoint(root, facing))
-			target = ThrowRules.pick(from, facing, PracticeField.targets(me, now))
-			local floor = PracticeField.floorY()
-			local velocity: Vector3, seconds: number
+			local style = me:GetAttribute("ThrowStyle")
+			local plan = PracticeField.plan(me, root, facing, style, now + Tuning.Throw.styles[style].windup)
+			target = plan.target
 			if target then
-				seconds = ThrowRules.secondsTo("item", target.isFriend)
-				velocity = ThrowRules.aim(from, target.position, seconds)
-				ring.CFrame = CFrame.new(target.position.X, floor + 0.15, target.position.Z) * CFrame.Angles(0, 0, math.rad(90))
-			else
-				velocity = ThrowRules.straight(facing, "item")
-				seconds = ThrowRules.landSeconds(from, velocity, floor)
-				velocity = ThrowRules.aim(from, PracticeField.clamp(ThrowRules.position(from, velocity, seconds)), seconds)
+				local floor = PracticeField.floorY()
+				ring.CFrame = CFrame.new(plan.place.X, floor + 0.15, plan.place.Z) * CFrame.Angles(0, 0, math.rad(90))
 			end
 			for index, dot in dots do
-				dot.Position = ThrowRules.position(from, velocity, seconds * index / (ARC_DOTS + 1))
+				dot.Position = ThrowRules.position(plan.from, plan.velocity, plan.seconds * index / (ARC_DOTS + 1))
 				dot.Color = if target then Style.color.primary else Style.color.edge
 			end
 		end
@@ -281,18 +330,44 @@ function Practice.start()
 
 	local shown: Action? = nil
 	local gui: ScreenGui? = nil
-	RunService.PreRender:Connect(function()
+	RunService.PreSimulation:Connect(function(dt: number)
 		local now = workspace:GetServerTimeNow()
-		corner.MovingBed:PivotTo(bedStart + PracticeField.bedOffset(now))
-		for _, doll in corner.Dolls:GetChildren() do
-			local since = doll:GetAttribute("FlightAt")
-			if since then
-				local time = math.max(0, now - since)
-				local position = ThrowRules.position(doll:GetAttribute("FlightFrom"), doll:GetAttribute("FlightVelocity"), time)
-				local height = math.max(position.Y, PracticeField.floorY() + DOLL_BOTTOM)
-				doll.Body.CFrame = CFrame.new(position.X, height, position.Z) * CFrame.Angles(time * SPIN, 0, 0)
+		for _, person in PracticeField.people() do
+			local character: any = person.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if root then
+				local swingAt = person:GetAttribute("SwingAt")
+				if person == me and mySwingAt then
+					swingAt = mySwingAt
+				end
+				local pose, quick = poseOf(person, corner, swingAt, now)
+				DoctorMotion.step(character, root, pose, quick, dt)
 			end
 		end
+		if turning then -- faces where the doll goes
+			local root = PracticeField.rootOf(me)
+			turning.humanoid.AutoRotate = false
+			if root then
+				local goal = CFrame.lookAlong(root.Position, turning.way)
+				root.CFrame = root.CFrame:Lerp(goal, 1 - math.exp(-dt * 22))
+			end
+			if now > turning.endsAt or not root then
+				turning.humanoid.AutoRotate = true
+				turning = nil
+			end
+		end
+	end)
+	RunService.PreRender:Connect(function(dt: number)
+		local now = workspace:GetServerTimeNow()
+		corner.MovingBed:PivotTo(bedStart + PracticeField.bedOffset(now))
+		local holders: { [string]: any } = {}
+		for _, person in PracticeField.people() do
+			local held = person:GetAttribute("Holding")
+			if held then
+				holders[held] = person
+			end
+		end
+		DollView.step(corner.Dolls:GetChildren(), holders, now, dt)
 
 		local root = PracticeField.rootOf(me)
 		if root then

@@ -20,6 +20,7 @@ passed += require(script.Parent.UISpec)(require(UI.Scale), require(UI.Text), req
 passed += require(script.Parent.ProfileSpec)(require(ServerScriptService.SharedServer.ProfileRules))
 passed += require(script.Parent.ThrowSpec)(
 	require(ReplicatedStorage.SharedClient.ThrowRules),
+	require(ReplicatedStorage.SharedClient.Tumble),
 	require(ReplicatedStorage.SharedClient.Outfits),
 	require(Shared.Tuning)
 )
