@@ -165,4 +165,5 @@ def main():
             bpy.data.objects.remove(o)
 
 
-main()
+if __name__ == "__main__":
+    main()
